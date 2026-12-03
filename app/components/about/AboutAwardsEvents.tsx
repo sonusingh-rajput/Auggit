@@ -134,13 +134,13 @@ export default function AboutAwardsEvents() {
                 transition={{ duration: 0.35, delay: index * 0.05 }}
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#f8fafc] shadow-sm transition-shadow hover:shadow-lg"
               >
-                <div className="h-48 overflow-hidden bg-slate-100">
+                <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                   <img
                     src={award.image}
-                    alt=""
+                    alt={award.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
@@ -227,13 +227,13 @@ export default function AboutAwardsEvents() {
                 transition={{ duration: 0.35, delay: index * 0.05 }}
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg"
               >
-                <div className="h-48 overflow-hidden bg-slate-100">
+                <div className="aspect-[4/5] overflow-hidden bg-slate-100">
                   <img
                     src={event.image}
-                    alt=""
+                    alt={event.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">

@@ -209,13 +209,13 @@ export default function HomeAwardsEvents() {
                     key={item.title}
                     className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col"
                   >
-                    <div className="h-48 overflow-hidden bg-slate-100">
+                    <div className={`${activeTab === "events" ? "aspect-[4/5]" : "aspect-[4/3]"} overflow-hidden bg-slate-100`}>
                       <img
                         src={item.image}
-                        alt=""
+                        alt={item.title}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
                     </div>
                     <div className="p-5 flex flex-1 flex-col">
