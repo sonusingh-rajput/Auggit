@@ -33,7 +33,7 @@ export default function HeroSection() {
         text: "Request Live Demo",
         href: "/book-poc",
       },
-      imageSrc: "/hero_image/splice.png",
+      imageSrc: "/hero_image/Slaice_image.jpeg",
       imageAlt: "Auggit SLaiCE - SAP Real-Time Performance & ROI Analytics",
     },
     {
@@ -45,7 +45,7 @@ export default function HeroSection() {
         "Connect teams, suppliers, and auditors on one unified repository that indexes millions of invoices with sub-second search.",
       primaryCta: {
         text: "Explore eDMS",
-        href: "/product/edms",
+        href: "/product/automation-suite/edms-demo",
       },
       secondaryCta: {
         text: "Request Live Demo",
@@ -107,11 +107,10 @@ export default function HeroSection() {
               <button
                 key={s.id}
                 onClick={() => setCurrentSlide(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  currentSlide === idx
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${currentSlide === idx
                     ? "w-7 bg-[#41a0c8]"
                     : "w-2 bg-slate-300 hover:bg-slate-400"
-                }`}
+                  }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />
             ))}

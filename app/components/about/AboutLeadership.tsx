@@ -167,15 +167,6 @@ export default function AboutLeadership() {
         {/* SECOND LAYER: Executive leaders */}
         {/* ========================================================================= */}
         <div id="leadership-team-grid" className="pt-6 border-t border-slate-100">
-          <div className="mb-6">
-            <h3 className="text-xl font-bold text-[#062039]">
-              Executive Leadership
-            </h3>
-            <p className="text-xs text-slate-500 mt-1">
-              Leading technology, solutions, and enterprise transformation.
-            </p>
-          </div>
-
           <div className="gsap-stagger-container grid grid-cols-1 lg:grid-cols-2 gap-5">
             {executiveLeaders.map((leader, index) => (
               <motion.div
@@ -186,7 +177,7 @@ export default function AboutLeadership() {
                 transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
                 className="group bg-[#f8fafc] border border-slate-200 rounded-2xl p-5 sm:p-6 hover:border-[#41a0c8] hover:shadow-lg transition-all duration-300"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-5 items-center">
+                <div className="grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-5 items-center">
                   <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-white border border-slate-100 shadow-inner">
                     <img
                       src={leader.image}
@@ -229,16 +220,7 @@ export default function AboutLeadership() {
         {/* THIRD LAYER: Directors */}
         {/* ========================================================================= */}
         <div className="pt-6 border-t border-slate-100">
-          <div className="mb-6">
-            <h3 className="text-xl font-bold text-[#062039]">
-              Directors
-            </h3>
-            <p className="text-xs text-slate-500 mt-1">
-              Driving strategic growth, finance transformation, and enterprise enablement.
-            </p>
-          </div>
-
-          <div className="gsap-stagger-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          <div className="gsap-stagger-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {directorLeaders.map((leader, index) => (
               <motion.div
                 key={leader.name}
@@ -246,10 +228,10 @@ export default function AboutLeadership() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
                 transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
-                className="group bg-[#f8fafc] border border-slate-200 rounded-2xl p-3 flex flex-col justify-between hover:border-[#41a0c8] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
+                className="group bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 flex flex-col justify-between hover:border-[#41a0c8] hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1"
               >
                 <div>
-                  <div className="relative w-full aspect-[4/3] max-h-48 mx-auto rounded-xl overflow-hidden bg-white mb-3 border border-slate-100 shadow-inner">
+                  <div className="relative w-full aspect-square mx-auto rounded-xl overflow-hidden bg-white mb-4 border border-slate-100 shadow-inner">
                     <img
                       src={leader.image}
                       alt={leader.name}

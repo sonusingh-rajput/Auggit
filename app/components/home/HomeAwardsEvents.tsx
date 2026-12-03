@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FiAward, FiCalendar, FiMapPin, FiExternalLink, FiCheckCircle, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {
+  FiAward,
+  FiCalendar,
+  FiMapPin,
+  FiExternalLink,
+  FiChevronLeft,
+  FiChevronRight,
+  FiCheckCircle
+} from "react-icons/fi";
 import { FaTrophy } from "react-icons/fa";
 
 export default function HomeAwardsEvents() {
@@ -29,7 +37,7 @@ export default function HomeAwardsEvents() {
       desc: "Honored for sub-second indexed search, AES-256 cloud vaults, and enterprise ERP document linking.",
       image: "/images/awards/award3.jpeg",
     },
-     {
+    {
       title: "Innovation in Enterprise SCM Automation",
       forum: "14th CFO & Finance Transformation Summit – Mumbai",
       location: "Mumbai",
@@ -63,7 +71,7 @@ export default function HomeAwardsEvents() {
       highlight: "Explaining the importance of complainces and audit trails",
       image: "/images/events/event32.jpeg",
     },
-     {
+    {
       title: "Samvada",
       edition: "Enterprise Technology Showcase",
       date: "New Delhi, India",
@@ -100,50 +108,33 @@ export default function HomeAwardsEvents() {
   return (
     <section className="relative py-10 sm:py-14 bg-white border-b border-slate-200 text-[#353535] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-        
+
         {/* Seamless Enterprise Ecosystem Banner */}
         <div className="relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-[#41a0c8]/20 via-[#1267a7]/10 to-[#9eddf7]/20 rounded-2xl sm:rounded-3xl blur-md opacity-60 group-hover:opacity-100 transition duration-500 pointer-events-none" />
-          <div className="relative bg-gradient-to-b from-[#f8fafc] via-white to-[#f0f7fd] border border-slate-200/80 rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-sm overflow-hidden flex flex-col items-center justify-center">
-            <div className="text-center space-y-2 mb-4 sm:mb-6">
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#062039]">
-                Seamlessly Connected Enterprise Systems
-              </h2>
-             
-            </div>
+          <div className="relative bg-gradient-to-b from-[#f8fafc] via-white to-[#f0f7fd] border border-slate-200/80 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-sm overflow-hidden flex flex-col items-center justify-center">
 
-            {/* Tag badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 sm:mb-4 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200/80 text-[11px] sm:text-xs font-bold text-[#1267a7] uppercase tracking-wider shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Native Ecosystem Integration </span>
-            </div>
+            {/* Heading */}
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#062039] text-center mb-6 sm:mb-8">
+              Seamlessly Connected Enterprise Systems
+            </h2>
 
-            {/* Responsive Picture for Mobile & Desktop */}
-            <picture className="w-full flex justify-center">
-              <source
-                media="(max-width: 640px)"
-                srcSet="/images/integrationAuggit-mobile.webp"
-                type="image/webp"
-              />
-              <source
-                media="(max-width: 640px)"
-                srcSet="/images/integrationAuggit-mobile.png"
-                type="image/png"
-              />
-              <source
-                srcSet="/images/integrationAuggit.webp"
-                type="image/webp"
+            {/* Logos Only (Separated, no text, no extra design) */}
+            <div className="flex flex-wrap items-center justify-center gap-12 sm:gap-20 py-2 sm:py-4">
+              <img
+                src="/images/sap-logo-clean.png"
+                alt="SAP"
+                className="h-14 sm:h-20 w-auto object-contain"
+                loading="lazy"
               />
               <img
-                src="/images/integrationAuggit.png"
-                alt="Auggit Tally SAP Seamless Enterprise Integration"
-                width={1672}
-                height={480}
+                src="/images/tally-logo-clean.png"
+                alt="Tally"
+                className="h-12 sm:h-18 w-auto object-contain"
                 loading="lazy"
-                decoding="async"
-                className="w-full max-w-4xl h-auto object-contain rounded-xl sm:rounded-2xl transition-transform duration-300 hover:scale-[1.01]"
               />
-            </picture>
+            </div>
+
           </div>
         </div>
 
@@ -156,9 +147,9 @@ export default function HomeAwardsEvents() {
           <h3 className="text-2xl sm:text-4xl font-extrabold text-[#062039] tracking-tight">
             Awards & Industry Events
           </h3>
-          <p className="text-sm sm:text-base text-slate-600">
+          {/* <p className="text-sm sm:text-base text-slate-600">
             Showcased at premier enterprise finance summits, recognized by chartered accountant forums across India.
-          </p>
+          </p> */}
         </div>
 
         <div className="max-w-5xl mx-auto space-y-6">
@@ -174,11 +165,10 @@ export default function HomeAwardsEvents() {
               aria-selected={activeTab === "awards"}
               aria-controls="awards-events-panel"
               onClick={() => selectTab("awards")}
-              className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition-colors ${
-                activeTab === "awards"
-                  ? "border-[#41a0c8] text-[#062039]"
-                  : "border-transparent text-slate-500 hover:text-[#41a0c8]"
-              }`}
+              className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === "awards"
+                ? "border-[#41a0c8] text-[#062039]"
+                : "border-transparent text-slate-500 hover:text-[#41a0c8]"
+                }`}
             >
               <FiAward className="w-4 h-4" />
               Awards & Recognitions
@@ -190,11 +180,10 @@ export default function HomeAwardsEvents() {
               aria-selected={activeTab === "events"}
               aria-controls="awards-events-panel"
               onClick={() => selectTab("events")}
-              className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition-colors ${
-                activeTab === "events"
-                  ? "border-[#41a0c8] text-[#062039]"
-                  : "border-transparent text-slate-500 hover:text-[#41a0c8]"
-              }`}
+              className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === "events"
+                ? "border-[#41a0c8] text-[#062039]"
+                : "border-transparent text-slate-500 hover:text-[#41a0c8]"
+                }`}
             >
               <FiCalendar className="w-4 h-4" />
               Events & Key Summits
@@ -269,14 +258,14 @@ export default function HomeAwardsEvents() {
                             <FiCheckCircle className="w-4 h-4 mt-0.5 text-emerald-600 flex-shrink-0" />
                             <span>{"highlight" in item ? item.highlight : ""}</span>
                           </p>
-                          {"link" in item && item.link && (
+                          {"link" in item && Boolean(item.link) && (
                             <a
-                              href={item.link}
+                              href={String(item.link)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1.5 mt-auto pt-4 text-xs font-bold text-[#41a0c8] hover:text-[#1267a7] transition-colors"
                             >
-                              Visit {item.linkText || "Official Website"}
+                              Visit {("linkText" in item && String(item.linkText)) || "Official Website"}
                               <FiExternalLink className="w-3.5 h-3.5" />
                             </a>
                           )}
@@ -313,9 +302,8 @@ export default function HomeAwardsEvents() {
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Show ${item.title}`}
                   aria-current={index === activeIndex ? "true" : undefined}
-                  className={`h-2 rounded-full transition-all ${
-                    index === activeIndex ? "w-8 bg-[#41a0c8]" : "w-2 bg-slate-300 hover:bg-slate-400"
-                  }`}
+                  className={`h-2 rounded-full transition-all ${index === activeIndex ? "w-8 bg-[#41a0c8]" : "w-2 bg-slate-300 hover:bg-slate-400"
+                    }`}
                 />
               ))}
             </div>

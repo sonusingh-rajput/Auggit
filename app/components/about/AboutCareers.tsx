@@ -64,10 +64,10 @@ export default function AboutCareers() {
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#41a0c8]/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto space-y-10 relative z-10">
-        
+
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
-          <div className="space-y-2 max-w-2xl">
+          <div className="space-y-2 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#9eddf7] text-xs font-bold uppercase tracking-wider">
               <FiBriefcase className="w-3.5 h-3.5" />
               <span>Jobs - Join @Auggit</span>
@@ -90,7 +90,7 @@ export default function AboutCareers() {
         </div>
 
         {/* Job Listings Grid */}
-   { /*    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        { /*    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {jobOpenings.map((job, index) => (
             <motion.div
               key={job.title}

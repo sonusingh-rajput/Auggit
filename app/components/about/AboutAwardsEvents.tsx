@@ -119,9 +119,9 @@ export default function AboutAwardsEvents() {
           <h3 className="text-2xl font-extrabold tracking-tight text-[#062039] sm:text-4xl">
             Awards & Recognitions
           </h3>
-          <p className="text-sm text-slate-600 sm:text-base">
+          {/* <p className="text-sm text-slate-600 sm:text-base">
             Recognition for innovation and enterprise transformation.
-          </p>
+          </p> */}
         </header>
 
         <section aria-label="Awards and recognitions carousel" className="space-y-5">
@@ -185,9 +185,8 @@ export default function AboutAwardsEvents() {
                   onClick={() => setAwardIndex(index)}
                   aria-label={`Show awards starting with ${award.title}`}
                   aria-current={index === awardIndex ? "true" : undefined}
-                  className={`h-2 rounded-full transition-all ${
-                    index === awardIndex ? "w-7 bg-[#41a0c8]" : "w-2 bg-slate-300"
-                  }`}
+                  className={`h-2 rounded-full transition-all ${index === awardIndex ? "w-7 bg-[#41a0c8]" : "w-2 bg-slate-300"
+                    }`}
                 />
               ))}
             </div>
@@ -284,9 +283,8 @@ export default function AboutAwardsEvents() {
                   onClick={() => setEventIndex(index)}
                   aria-label={`Show events starting with ${event.title}`}
                   aria-current={index === eventIndex ? "true" : undefined}
-                  className={`h-2 rounded-full transition-all ${
-                    index === eventIndex ? "w-7 bg-[#41a0c8]" : "w-2 bg-slate-300"
-                  }`}
+                  className={`h-2 rounded-full transition-all ${index === eventIndex ? "w-7 bg-[#41a0c8]" : "w-2 bg-slate-300"
+                    }`}
                 />
               ))}
             </div>
