@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { Link } from "react-router";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiCheckCircle,
   FiArrowRight,
@@ -397,18 +397,6 @@ function EnlargedVehicleJourney() {
     MAIN WEIGHBRIDGE MANAGEMENT PAGE
    ───────────────────────────────────────────────────────────── */
 export default function WeighbridgePage() {
-  const [simulationActive, setSimulationActive] = useState(false);
-  const [weightCaptured, setWeightCaptured] = useState<number | null>(null);
-
-  const simulateWeighment = () => {
-    setSimulationActive(true);
-    setWeightCaptured(null);
-    setTimeout(() => {
-      setWeightCaptured(42180);
-      setSimulationActive(false);
-    }, 1200);
-  };
-
   return (
     <div className="relative min-h-screen bg-white text-[#14233d] selection:bg-[#41a0c8] selection:text-white overflow-hidden">
       {/* ─────────────────────────────────────────────────────────────
@@ -846,91 +834,6 @@ export default function WeighbridgePage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          6. INDUSTRIAL APPLICATIONS (CARD DESIGN WITH IMAGE HEADERS)
-          ───────────────────────────────────────────────────────────── */}
-      <section id="industries" className="scroll-mt-24 py-20 sm:py-28 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f1f2f2] border border-[#e3e3e3] text-[#41a0c8] text-xs font-bold uppercase tracking-wider shadow-2xs mb-4">
-              <span>Industrial Applications</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#062039] tracking-tight">
-              Built for High-Volume Material Movement
-            </h2>
-            <p className="mt-4 text-slate-600 text-base sm:text-lg">
-              Support incoming raw materials and outgoing finished goods across heavy industrial environments.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: "Steel & Mining",
-                desc: "Heavy ore, scrap metal, minerals and finished coil movement with tamper-proof load cell readings.",
-                tag: "Ore & Coils",
-                img: "/images/weighbridge/steel-mining.svg",
-              },
-              {
-                title: "Cement & Aggregates",
-                desc: "Continuous tipper truck gross and tare cycles for limestone, sand, clinker and cement dispatches.",
-                tag: "Bulk Tippers",
-                img: "/images/weighbridge/cement-aggregates.svg",
-              },
-              {
-                title: "Agri & Sugar Mills",
-                desc: "High-season sugarcane, grain and bulk agricultural produce procurement with multi-bridge sync.",
-                tag: "Harvest Peaks",
-                img: "/images/weighbridge/agri-sugar.svg",
-              },
-              {
-                title: "Chemicals & Petrochemicals",
-                desc: "Bulk liquid tanker receipts with density compensation and synchronized CCTV safety verification.",
-                tag: "Liquid Tankers",
-                img: "/images/weighbridge/chemicals-petro.svg",
-              },
-            ].map((ind, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-[0_10px_30px_rgba(8,38,75,0.06)] hover:shadow-2xl transition-all group flex flex-col"
-              >
-                {/* Header Image */}
-                <div className="h-44 w-full overflow-hidden bg-slate-900 relative">
-                  <img
-                    src={ind.img}
-                    alt={ind.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-[10px] font-black uppercase tracking-wider text-[#f7c037] border border-white/10">
-                    {ind.tag}
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-black text-[#062039] mb-2 group-hover:text-[#1267a7] transition-colors">
-                      {ind.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">{ind.desc}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
           7. BUSINESS OUTCOMES (REDESIGNED PREMIUM EXECUTIVE OUTCOME CARDS)
           ───────────────────────────────────────────────────────────── */}
       <section className="py-20 sm:py-28 bg-[#f8fafc] border-b border-slate-200">
@@ -1040,95 +943,79 @@ export default function WeighbridgePage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          8. LIVE WEIGHBRIDGE CAPTURE SIMULATOR (DECREASED STABILIZING FONT SIZE)
+          8. INDUSTRIAL APPLICATIONS (VENDOR ONBOARDING DESIGN)
           ───────────────────────────────────────────────────────────── */}
-      <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
+      <section id="industries" className="scroll-mt-24 py-20 sm:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-[#06172f] to-[#0a294c] rounded-[32px] p-8 sm:p-14 text-white shadow-2xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <span className="text-xs font-bold tracking-widest uppercase text-[#f7c037]">
-                  Anti-Tamper Technology
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                  Zero-Manual-Entry Weight Capture Flow
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  Auggit eliminates manual weight overrides. The system communicates directly with digital
-                  indicators (Mettler Toledo, Avery, Essae, Cardinal) over RS232/Ethernet, locks on stable weight,
-                  and verifies tolerances before triggering SAP goods receipt.
-                </p>
-
-                <div className="space-y-3 pt-2">
-                  {[
-                    "Direct RS-232, Modbus & IP socket indicator connectivity",
-                    "Synchronized CCTV snapshot embedded on slip",
-                    "SAP PO Tolerance check (Blocks MIGO if deviation exceeds configured threshold)",
-                    "Automated boom barrier and traffic light interlock",
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-2.5 text-xs font-semibold text-slate-200">
-                      <FiCheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
+          <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+                <span>INDUSTRIAL APPLICATIONS</span>
               </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                Built for High-Volume Material Movement
+              </h2>
+            </div>
 
-              <div className="lg:col-span-5">
-                <div className="p-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-xl space-y-4 text-center">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#9eddf7]">
-                    Digital Weight Indicator Readout
-                  </div>
-
-                  <div className="bg-[#031322] p-6 rounded-xl border border-white/15 font-mono">
-                    <div className="text-2xl sm:text-3xl font-black text-emerald-400 tracking-wider">
-                      {simulationActive ? (
-                        <span className="animate-pulse">STABILIZING...</span>
-                      ) : weightCaptured ? (
-                        `${weightCaptured.toLocaleString()} KG`
-                      ) : (
-                        "00,000 KG"
-                      )}
-                    </div>
-                    <div className="text-[11px] text-slate-400 mt-2 flex justify-between px-2">
-                      <span>Protocol: RS-232 Serial</span>
-                      <span>Status: {weightCaptured ? "LOCKED & VERIFIED" : "STANDBY"}</span>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={simulateWeighment}
-                    disabled={simulationActive}
-                    className="w-full py-3.5 rounded-xl bg-[#f7c037] hover:bg-[#e5b02a] text-[#062039] font-black text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer hover:scale-105 active:scale-95"
-                  >
-                    {simulationActive ? "Capturing Serial Feed..." : "Simulate Truck Scale Weight Capture"}
-                  </button>
-
-                  {weightCaptured && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="text-left text-xs bg-white/10 p-3 rounded-lg border border-white/15 space-y-1 text-slate-200"
-                    >
-                      <div className="flex justify-between">
-                        <span>PO Target:</span> <span className="font-bold">42,000 KG</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Deviation:</span>{" "}
-                        <span className="text-emerald-300 font-bold">+180 KG (+0.42% OK)</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>SAP MIGO Status:</span>{" "}
-                        <span className="text-emerald-300 font-bold">Approved for Posting</span>
-                      </div>
-                    </motion.div>
-                  )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Steel & Mining",
+                  desc: "Heavy ore, scrap metal, minerals and finished coil movement with tamper-proof load cell readings.",
+                },
+                {
+                  title: "Cement & Aggregates",
+                  desc: "Continuous tipper truck gross and tare cycles for limestone, sand, clinker and cement dispatches.",
+                },
+                {
+                  title: "Agri & Sugar Mills",
+                  desc: "High-season sugarcane, grain and bulk agricultural produce procurement with multi-bridge sync.",
+                },
+                {
+                  title: "Chemicals & Petrochemicals",
+                  desc: "Bulk liquid tanker receipts with density compensation and synchronized CCTV safety verification.",
+                },
+              ].map((ind, i) => (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
+                >
+                  <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          8B. FAQS SECTION (MATCHING GATE PASS FAQ DESIGN)
+          ───────────────────────────────────────────────────────────── */}
+      <ProductFaqSection
+        id="faq"
+        title="Weighbridge Integration FAQs"
+        subtitle="Common questions about hardware scale interfacing, tamper-proof capture, and SAP MIGO synchronization."
+        faqs={[
+          {
+            q: "What is Auggit Weighbridge Integration?",
+            a: "Auggit Weighbridge Integration connects compatible digital weighbridge indicators directly with SAP and enterprise applications to capture gross, tare, and net vehicle weights electronically with zero manual typing.",
+          },
+          {
+            q: "Can Auggit integrate weighing scales with ERP systems?",
+            a: "Yes. Auggit interfaces with major industrial weight indicators (over RS-232 serial or Ethernet/TCP-IP) and pushes locked, verified weight values directly into SAP ECC and S/4HANA.",
+          },
+          {
+            q: "Can Auggit link weighing data to inward and outward material movements?",
+            a: "Yes. Each weighment is bound automatically to the Gate Pass, Purchase Order, or Sales Delivery, attaching weighment slips and CCTV snapshots directly inside Auggit eDMS.",
+          },
+          {
+            q: "How does Auggit Weighbridge Integration prevent tampering and manual errors?",
+            a: "By reading stabilized scale signals directly from the hardware indicator, enforcing SAP PO tolerance thresholds, and blocking manual keyboard overrides.",
+          },
+        ]}
+        className="bg-[#f8fafc] border-t border-slate-200"
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           9. FINAL CTA BANNER (DARK NAVY LIKE AUGGIT AUTOMATION SUITE)

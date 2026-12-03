@@ -1242,6 +1242,53 @@ export default function GatePassPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
+          7B. INDUSTRY APPLICATIONS
+          ───────────────────────────────────────────────────────────── */}
+      <section id="industries" className="scroll-mt-24 py-20 sm:py-24 bg-[#f8fafc]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+                <span>TAILORED FOR ENTERPRISE VERTICALS</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                Trusted Across High-Volume Plant Gates
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Heavy Manufacturing",
+                  desc: "Control incoming raw materials, scrap dispatches, and returnable job-work gate passes seamlessly.",
+                },
+                {
+                  title: "Automotive & Engineering",
+                  desc: "Accelerate JIT truck turnaround with QR gate checks and real-time SAP MIGO synchronization.",
+                },
+                {
+                  title: "Logistics & Warehousing",
+                  desc: "Track inter-plant stock transfers, POD captures, and non-returnable outward challans at scale.",
+                },
+                {
+                  title: "Chemicals & Process Plants",
+                  desc: "Verify tanker security KYC, statutory E-Way bills, and weighment slips before boom barrier exit.",
+                },
+              ].map((ind, i) => (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
+                >
+                  <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
           8. FAQS SECTION
           ───────────────────────────────────────────────────────────── */}
       <section id="faq" className="scroll-mt-24 py-20 sm:py-28 bg-white">

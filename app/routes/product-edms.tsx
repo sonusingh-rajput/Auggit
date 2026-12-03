@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiSearch,
   FiZap,
@@ -703,6 +704,79 @@ export default function ProductEdms() {
           ))}
         </div>
       </section>
+
+      {/* ========== INDUSTRY APPLICATIONS ========== */}
+      <section id="industries" className="px-6 py-16 max-w-7xl mx-auto">
+        <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+              <span>TAILORED FOR ENTERPRISE VERTICALS</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+              Trusted Across High-Volume Supply Chains
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                title: "Manufacturing",
+                desc: "Link POs, GRNs, QA certificates, and weighbridge slips to SAP transactions automatically.",
+              },
+              {
+                title: "Pharmaceuticals",
+                desc: "Maintain 100% Section 128, GMP, and batch compliance archives ready for instant remote audits.",
+              },
+              {
+                title: "Automotive",
+                desc: "Eliminate document hunting across component vendors, plant gates, and AP finance desks.",
+              },
+              {
+                title: "Retail & FMCG",
+                desc: "Retrieve distributor POs, proofs of delivery, and tax invoices across locations in sub-seconds.",
+              },
+            ].map((ind, i) => (
+              <div
+                key={i}
+                className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
+              >
+                <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========== FAQS SECTION (MATCHING GATE PASS FAQ DESIGN) ========== */}
+      <ProductFaqSection
+        id="faq"
+        title="Auggit eDMS FAQs"
+        subtitle="Common questions about enterprise document management, AWS cloud hosting, and ERP transaction linking."
+        faqs={[
+          {
+            q: "What is Auggit eDMS?",
+            a: "Auggit eDMS is an enterprise electronic document management platform for storing, classifying, reviewing, and accessing organizational documents bound directly to ERP transactions.",
+          },
+          {
+            q: "Where is the data stored?",
+            a: "Auggit eDMS is hosted on AWS cloud infrastructure with enterprise-grade AES-256 encryption both in transit and at rest.",
+          },
+          {
+            q: "Who owns the data stored in Auggit eDMS?",
+            a: "All documents and data stored within Auggit eDMS remain 100% the property of your customer organization.",
+          },
+          {
+            q: "Can Auggit eDMS integrate with SAP and other enterprise systems?",
+            a: "Yes. Auggit eDMS connects with SAP ECC, SAP S/4HANA, accounting software, and legacy ERPs via configurable connectors and REST APIs.",
+          },
+          {
+            q: "Does Auggit eDMS support access controls for different user roles?",
+            a: "Yes. Granular role-based access control ensures users only view and approve documents relevant to their responsibilities and entity permissions.",
+          },
+        ]}
+        className="bg-white"
+      />
 
       {/* ========== BOTTOM CTA ========== */}
       <div className="max-w-7xl mx-auto px-6 pb-16">

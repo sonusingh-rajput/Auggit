@@ -147,9 +147,9 @@ export default function HomeAwardsEvents() {
           <h3 className="text-2xl sm:text-4xl font-extrabold text-[#062039] tracking-tight">
             Awards & Industry Events
           </h3>
-          <p className="text-sm sm:text-base text-slate-600">
+          {/* <p className="text-sm sm:text-base text-slate-600">
             Showcased at premier enterprise finance summits, recognized by chartered accountant forums across India.
-          </p>
+          </p> */}
         </div>
 
         <div className="max-w-5xl mx-auto space-y-6">
@@ -166,8 +166,8 @@ export default function HomeAwardsEvents() {
               aria-controls="awards-events-panel"
               onClick={() => selectTab("awards")}
               className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === "awards"
-                  ? "border-[#41a0c8] text-[#062039]"
-                  : "border-transparent text-slate-500 hover:text-[#41a0c8]"
+                ? "border-[#41a0c8] text-[#062039]"
+                : "border-transparent text-slate-500 hover:text-[#41a0c8]"
                 }`}
             >
               <FiAward className="w-4 h-4" />
@@ -181,8 +181,8 @@ export default function HomeAwardsEvents() {
               aria-controls="awards-events-panel"
               onClick={() => selectTab("events")}
               className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-bold border-b-2 transition-colors ${activeTab === "events"
-                  ? "border-[#41a0c8] text-[#062039]"
-                  : "border-transparent text-slate-500 hover:text-[#41a0c8]"
+                ? "border-[#41a0c8] text-[#062039]"
+                : "border-transparent text-slate-500 hover:text-[#41a0c8]"
                 }`}
             >
               <FiCalendar className="w-4 h-4" />

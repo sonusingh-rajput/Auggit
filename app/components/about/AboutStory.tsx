@@ -115,7 +115,7 @@ export default function AboutStory() {
 
                         {/* CTA link */}
                         <motion.a
-                            href="/product/slaice"
+                            href="/product/automation-suite"
                             className="inline-flex items-center gap-2 text-sm font-bold text-[#41a0c8] hover:text-[#1267a7] transition-colors group"
                             whileHover={{ x: 5 }}
                         >

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiUsers,
   FiFileText,
@@ -1152,6 +1153,38 @@ export default function VendorOnboardingPage() {
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          7B. FAQS SECTION (MATCHING GATE PASS FAQ DESIGN)
+          ───────────────────────────────────────────────────────────── */}
+      <ProductFaqSection
+        id="faq"
+        title="Vendor Onboarding FAQs"
+        subtitle="Common questions about supplier KYC validation, duplicate checks, and SAP Business Partner sync."
+        faqs={[
+          {
+            q: "What is Auggit Vendor Onboarding?",
+            a: "Auggit Vendor Onboarding automates the collection, verification, and processing of vendor registration information and supporting documents. It helps procurement and finance teams manage onboarding through a structured workflow instead of relying on emails, spreadsheets, and manual checks.",
+          },
+          {
+            q: "Which vendor documents can Auggit Vendor Onboarding validate?",
+            a: "Auggit Vendor Onboarding validates PAN, GST registration, TAN, MSME/Udyam documentation, cancelled cheque bank proofs, and statutory compliance certificates based on vendor category rules configured for your organization.",
+          },
+          {
+            q: "Can Auggit identify duplicate vendor records?",
+            a: "Yes. Auggit identifies duplicate vendor records by comparing PAN, GSTIN, bank details, and vendor names using exact and fuzzy matching before new codes enter SAP master data.",
+          },
+          {
+            q: "Can Auggit integrate vendor onboarding with SAP?",
+            a: "Yes. Auggit integrates vendor onboarding workflows directly with SAP ECC and SAP S/4HANA Business Partner master-data creation once multi-level approvals are completed.",
+          },
+          {
+            q: "Can Auggit manage vendor document updates and renewals?",
+            a: "Yes. Auggit tracks document expiry dates and automates periodic renewal follow-up notifications so compliance records stay permanently up to date.",
+          },
+        ]}
+        className="bg-[#f8fafc] border-t border-slate-200"
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           8. FINAL CTA BANNER (DARK NAVY LIKE AUGGIT AUTOMATION SUITE)

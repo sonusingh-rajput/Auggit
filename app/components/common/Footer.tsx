@@ -54,27 +54,27 @@ export default function Footer() {
                 Certified ERP Integrations
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-4">
               <div
-                className="h-11 px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-105 transition-transform group cursor-pointer"
+                className="h-20 sm:h-24 px-5 py-3 rounded-2xl bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-105 transition-transform group cursor-pointer"
                 title="SAP Certified Ecosystem (ECC, S/4HANA, RISE)"
               >
                 <img
                   src="/logos/sap-logo.svg"
                   alt="SAP Logo"
-                  className="h-6 w-auto object-contain filter group-hover:brightness-105"
+                  className="h-12 sm:h-14 w-auto object-contain filter group-hover:brightness-105"
                   loading="lazy"
                 />
               </div>
 
               <div
-                className="h-11 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-105 transition-transform group cursor-pointer"
+                className="h-20 sm:h-24 px-6 py-3 rounded-2xl bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-105 transition-transform group cursor-pointer"
                 title="Tally Solutions - Power of Simplicity"
               >
                 <img
                   src="/logos/tally-logo.png"
                   alt="Tally - Power of Simplicity Logo"
-                  className="h-6 w-auto object-contain filter group-hover:brightness-105"
+                  className="h-12 sm:h-14 w-auto object-contain filter group-hover:brightness-105"
                   loading="lazy"
                 />
               </div>
@@ -106,7 +106,7 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="/product/edms" className="hover:text-white transition-colors flex items-center gap-1 group">
+              <a href="/product/automation-suite/edms-demo" className="hover:text-white transition-colors flex items-center gap-1 group">
                 <span className="text-[#41a0c8]">›</span> eDMS Platform
               </a>
             </li>
@@ -263,57 +263,14 @@ export default function Footer() {
 
       {/* Enterprise ERP Ecosystem Banner Strip */}
       <div className="border-t border-[#1267a7]/25 bg-[#03101c] py-6 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
-          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#f7c037] bg-[#f7c037]/10 px-3 py-1 rounded-full border border-[#f7c037]/25">
-              <span className="w-2 h-2 rounded-full bg-[#f7c037] animate-pulse"></span>
-              Supported ERP Platforms
-            </span>
-            <span className="text-xs text-[#9eddf7]/70">
-              Native bi-directional connectors & enterprise compliance for SAP and Tally Prime.
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 shrink-0">
-            {/* SAP Logo */}
-            <div
-              className="h-10 px-3.5 py-1 rounded-xl bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-105 transition-all"
-              title="SAP Certified Ecosystem (ECC, S/4HANA, RISE)"
-            >
-              <img
-                src="/logos/sap-logo.svg"
-                alt="SAP Logo"
-                className="h-6 w-auto object-contain"
-                loading="lazy"
-              />
-            </div>
-
-            {/* Tally Logo */}
-            <div
-              className="h-10 px-3.5 py-1 rounded-xl bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-105 transition-all"
-              title="Tally Solutions - Power of Simplicity"
-            >
-              <img
-                src="/logos/tally-logo.png"
-                alt="Tally - Power of Simplicity Logo"
-                className="h-6 w-auto object-contain"
-                loading="lazy"
-              />
-            </div>
-
-            {/* Zoho Logo
-            <div
-              className="h-10 px-3.5 py-1 rounded-xl bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-105 transition-all"
-              title="Zoho Enterprise Cloud"
-            >
-              <img
-                src="/logos/zoho-logo.svg"
-                alt="Zoho Logo"
-                className="h-5 w-auto object-contain"
-                loading="lazy"
-              />
-            </div> */}
-          </div>
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#f7c037] bg-[#f7c037]/10 px-3 py-1 rounded-full border border-[#f7c037]/25">
+            <span className="w-2 h-2 rounded-full bg-[#f7c037] animate-pulse"></span>
+            Supported ERP Platforms
+          </span>
+          <span className="text-xs text-[#9eddf7]/70">
+            Native bi-directional connectors & enterprise compliance for SAP and Tally Prime.
+          </span>
         </div>
       </div>
 

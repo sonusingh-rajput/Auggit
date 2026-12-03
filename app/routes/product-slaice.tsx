@@ -1,5 +1,6 @@
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiDatabase,
   FiShield,
@@ -12,8 +13,6 @@ import {
   FiLayers,
   FiCpu,
   FiBarChart2,
-  FiChevronDown,
-  FiHelpCircle,
 } from "react-icons/fi";
 import { SiSap } from "react-icons/si";
 
@@ -251,7 +250,6 @@ const BenefitCard = ({ benefit, index }: { benefit: SlaiceBenefit; index: number
 export default function ProductSlaice() {
   const heroRef = useRef(null);
   const isHeroInView = useInView(heroRef, { once: true, amount: 0.3 });
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f1f2f2]/60 to-white text-[#353535] overflow-x-hidden">
@@ -582,107 +580,58 @@ export default function ProductSlaice() {
         </motion.div>
       </section>
 
-      {/* ========== AUGGIT SLAICE FAQS ========== */}
-      <section id="faq" className="px-4 sm:px-6 py-16 sm:py-24 max-w-5xl mx-auto">
-        {/* JSON-LD Schema Markup */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+      {/* ========== INDUSTRY APPLICATIONS ========== */}
+      <section id="industries" className="px-4 sm:px-6 pt-16 pb-6 max-w-7xl mx-auto">
+        <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+              <span>TAILORED FOR ENTERPRISE VERTICALS</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+              Trusted Across High-Volume SAP Landscapes
+            </h2>
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold tracking-[0.25em] uppercase text-[#41a0c8] bg-[#f1f2f2] rounded-full border border-[#9eddf7]">
-            <FiHelpCircle className="w-3.5 h-3.5 text-[#f7c037]" />
-            Knowledge Base
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#062039] tracking-tight">
-            Auggit SLaiCE{" "}
-            <span className="bg-gradient-to-r from-[#41a0c8] to-[#1267a7] bg-clip-text text-transparent">
-              FAQs
-            </span>
-          </h2>
-          <div className="w-16 h-1 bg-[#f7c037] rounded-full mx-auto mt-3" />
-          <p className="mt-4 text-[#353535] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            Everything you need to know about SLaiCE architecture, SAP replication, data subsetting, and security controls.
-          </p>
-        </motion.div>
-
-        <div className="space-y-4">
-          {slaiceFaqs.map((faq, index) => {
-            const isOpen = openFaq === index;
-            return (
-              <motion.div
-                key={faq.id}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: index * 0.04 }}
-                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen
-                    ? "bg-white border-[#41a0c8] shadow-lg shadow-[#41a0c8]/10"
-                    : "bg-white/90 hover:bg-white border-[#e3e3e3] hover:border-[#9eddf7] shadow-sm"
-                  }`}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                title: "Manufacturing",
+                desc: "Archive legacy SAP ECC data cleanly while isolating entity-specific records for S/4HANA migration.",
+              },
+              {
+                title: "Pharmaceuticals",
+                desc: "Meet strict India daily backup compliance and audit-log mandates across multi-plant SAP landscapes.",
+              },
+              {
+                title: "Automotive & OEMs",
+                desc: "Carve out subsidiary databases or reduce SAP RISE HANA memory footprint without operational downtime.",
+              },
+              {
+                title: "Retail & Conglomerates",
+                desc: "Support rapid M&A divestitures, carve-outs, and company-code archiving with zero data loss.",
+              },
+            ].map((ind, i) => (
+              <div
+                key={i}
+                className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="flex items-center justify-between w-full py-5 px-5 sm:px-6 text-left cursor-pointer transition-colors"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex items-center gap-4 sm:gap-5 pr-4">
-                    <span
-                      className={`text-xs font-extrabold px-2.5 py-1 rounded-lg border shrink-0 transition-colors ${isOpen
-                          ? "bg-[#41a0c8] text-white border-[#41a0c8]"
-                          : "bg-[#f1f2f2] text-[#1267a7] border-[#e3e3e3]"
-                        }`}
-                    >
-                      {faq.id}
-                    </span>
-                    <h3
-                      className={`text-base sm:text-lg font-bold transition-colors ${isOpen ? "text-[#1267a7]" : "text-[#062039]"
-                        }`}
-                    >
-                      {faq.question}
-                    </h3>
-                  </div>
-
-                  <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.25 }}
-                    className={`p-2 rounded-full shrink-0 transition-colors ${isOpen
-                        ? "bg-[#41a0c8] text-white"
-                        : "bg-[#f1f2f2] text-[#353535] hover:text-[#41a0c8]"
-                      }`}
-                  >
-                    <FiChevronDown className="w-4 h-4" />
-                  </motion.div>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pb-6 px-5 sm:px-6 pt-2 border-t border-[#f1f2f2] text-sm sm:text-base text-[#353535] leading-relaxed">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+                <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* ========== AUGGIT SLAICE FAQS (MATCHING GATE PASS FAQ DESIGN) ========== */}
+      <ProductFaqSection
+        id="faq"
+        title="Auggit SLaiCE FAQs"
+        subtitle="Everything you need to know about SLaiCE architecture, SAP replication, data subsetting, and security controls."
+        faqs={slaiceFaqs.map((f) => ({ q: f.question, a: f.answer }))}
+        jsonLd={faqSchema}
+        className="bg-transparent"
+      />
 
       {/* ========== BOTTOM CTA ========== */}
       <div className="max-w-7xl mx-auto px-6 pb-16">

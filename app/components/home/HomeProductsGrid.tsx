@@ -57,7 +57,7 @@ export default function HomeProductsGrid() {
       title: "Digital Signatures",
       category: "Legal Compliance",
       desc: "Automated Class-3 DSC and Aadhaar eSign embedding for invoices and POs.",
-      href: "/product/edms",
+      href: "/product/automation-suite/edms-demo",
       icon: FiEdit3,
       badge: "IT Act 2000",
     },

@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiCheckCircle,
   FiFileText,
@@ -20,10 +21,8 @@ import {
   FiTrendingUp,
   FiAward,
   FiMail,
-  FiChevronDown,
   FiX,
   FiZoomIn,
-  FiLinkedin,
 } from "react-icons/fi";
 import { SiSap } from "react-icons/si";
 
@@ -352,8 +351,15 @@ export default function EdmsDemoPage() {
   // Active Role Tab
   const [activeRole, setActiveRole] = useState(0);
 
-  // Active Use Case Tab
+  // Active Use Case Tab + 3-second Auto-Jump
   const [activeUseCase, setActiveUseCase] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveUseCase((prev) => (prev + 1) % USE_CASES.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [activeUseCase]);
 
   // Lightbox State
   const [activeImage, setActiveImage] = useState<string | null>(null);
@@ -838,7 +844,7 @@ export default function EdmsDemoPage() {
                 <button
                   onClick={runCompletenessTest}
                   disabled={isScanningDots}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#41a0c8] hover:bg-[#348db3] disabled:opacity-50 text-white font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full cursor-pointer py-3.5 px-6 rounded-xl bg-[#41a0c8] hover:bg-[#348db3] disabled:opacity-50 text-white font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   <FiRefreshCw className={`w-4 h-4 ${isScanningDots ? "animate-spin" : ""}`} />
                   {isScanningDots ? "Scanning ERP Records..." : "Run Completeness Check"}
@@ -927,7 +933,7 @@ export default function EdmsDemoPage() {
                 <button
                   onClick={runPoCheck}
                   disabled={isCheckingPo}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#f7c037] hover:bg-[#eab308] disabled:opacity-50 text-gray-950 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full cursor-pointer py-3.5 px-6 rounded-xl bg-[#f7c037] hover:bg-[#eab308] disabled:opacity-50 text-gray-950 font-bold text-sm transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   <FiSearch className="w-4 h-4" />
                   {isCheckingPo ? "Inspecting Transaction Chain..." : "Check This PO Chain"}
@@ -1027,9 +1033,9 @@ export default function EdmsDemoPage() {
           </div>
 
           {/* Hub Visual Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-center max-w-6xl mx-auto">
             {/* Left: Internally Generated */}
-            <div className="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8">
+            <div className="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm relative z-10">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#1267a7] bg-[#41a0c8]/10 px-3 py-1 rounded-full">
                 Internal Sources
               </span>
@@ -1051,42 +1057,72 @@ export default function EdmsDemoPage() {
                   "Goods Receipt Note (GRN)",
                   "MIRO (Invoice Document)",
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-100 shadow-2xs">
-                    <span className="w-2 h-2 rounded-full bg-[#1267a7]" />
+                  <li key={i} className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-100 border-l-4 border-l-[#1267a7] shadow-2xs">
+                    <span className="w-2 h-2 rounded-full bg-[#1267a7] shrink-0" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Center: The Core Tag Hub */}
-            <div className="lg:col-span-4 flex flex-col items-center justify-center text-center p-8 bg-gradient-to-b from-[#06172f] to-[#062039] text-white rounded-3xl shadow-xl relative overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:16px_16px]" />
-              <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-[#f7c037]/20 border border-[#f7c037]/40 text-[#f7c037] flex items-center justify-center mx-auto mb-4">
-                  <FiLayers className="w-8 h-8" />
-                </div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#9eddf7]">
-                  Unified Anchor
-                </span>
-                <h3 className="text-2xl font-black text-white mt-1 mb-2">Purchase Order</h3>
-                <p className="text-xs text-slate-300 max-w-xs mx-auto">
-                  One patented tag binds every internal posting and external receipt into a single audit-ready dossier.
-                </p>
-                <div className="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-[#9eddf7] border border-white/10">
-                  <FiCheckCircle className="w-3.5 h-3.5 text-[#f7c037]" />
-                  Zero Discrepancies
+            {/* Center: Round Light Blue Anchor Hub with Explicit Left & Right Connections */}
+            <div className="lg:col-span-4 relative flex flex-col lg:flex-row items-center justify-center py-4 lg:py-0">
+              {/* Left Connector Line (Desktop Horizontal / Mobile Vertical) */}
+              <div className="hidden lg:flex flex-1 items-center">
+                <div className="w-full h-0.5 bg-gradient-to-r from-[#1267a7] to-[#41a0c8] relative">
+                  <motion.div
+                    animate={{ x: [0, 48, 0] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                    className="w-2.5 h-2.5 rounded-full bg-[#1267a7] border-2 border-white shadow absolute -top-1 left-0"
+                  />
                 </div>
               </div>
+              <div className="lg:hidden w-0.5 h-8 bg-gradient-to-b from-[#1267a7] to-[#41a0c8]" />
+
+              {/* Round Light Blue Core Hub */}
+              <motion.div
+                whileHover={{ scale: 1.04 }}
+                transition={{ duration: 0.25 }}
+                className="relative z-10 w-60 h-60 sm:w-64 sm:h-64 rounded-full bg-gradient-to-br from-[#eef9fd] via-[#d7effa] to-[#9eddf7] border-4 border-[#41a0c8] text-[#062039] shadow-[0_0_0_12px_rgba(158,221,247,0.3)] flex flex-col items-center justify-center text-center p-6 shrink-0"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-white border border-[#41a0c8]/40 text-[#1267a7] flex items-center justify-center mb-2.5 shadow-sm">
+                  <FiLayers className="w-6 h-6" />
+                </div>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1267a7]">
+                  Unified Anchor
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black text-[#062039] mt-0.5 mb-1.5">
+                  Purchase Order
+                </h3>
+                <p className="text-[11px] text-[#062039]/80 font-medium leading-snug max-w-[175px]">
+                  One patented tag binds every internal &amp; external file.
+                </p>
+                <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-[10px] font-bold text-[#1267a7] border border-[#41a0c8]/40 shadow-2xs">
+                  <FiCheckCircle className="w-3 h-3 text-emerald-600" />
+                  Zero Discrepancies
+                </div>
+              </motion.div>
+
+              {/* Right Connector Line (Desktop Horizontal / Mobile Vertical) */}
+              <div className="hidden lg:flex flex-1 items-center">
+                <div className="w-full h-0.5 bg-gradient-to-l from-[#f7c037] to-[#41a0c8] relative">
+                  <motion.div
+                    animate={{ x: [48, 0, 48] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                    className="w-2.5 h-2.5 rounded-full bg-[#41a0c8] border-2 border-white shadow absolute -top-1 left-0"
+                  />
+                </div>
+              </div>
+              <div className="lg:hidden w-0.5 h-8 bg-gradient-to-b from-[#41a0c8] to-[#f7c037]" />
             </div>
 
             {/* Right: Externally Received */}
-            <div className="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8">
+            <div className="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm relative z-10">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#1267a7] bg-[#41a0c8]/10 px-3 py-1 rounded-full">
                 Outside Sources
               </span>
               <h3 className="text-xl font-bold text-[#062039] mt-3 mb-1">Externally Received</h3>
-              <p className="text-xs text-slate-500 mb-4">From suppliers, transporters & portals</p>
+              <p className="text-xs text-slate-500 mb-4">From suppliers, transporters &amp; portals</p>
 
               <div className="flex flex-wrap gap-1.5 mb-6">
                 {["Vendor Email", "Supplier Portal", "Mobile Upload", "NIC Portal"].map((chip, i) => (
@@ -1103,8 +1139,8 @@ export default function EdmsDemoPage() {
                   "Transporter Consignment Note",
                   "Weighbridge Slip & Quality Cert",
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-100 shadow-2xs">
-                    <span className="w-2 h-2 rounded-full bg-[#41a0c8]" />
+                  <li key={i} className="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-100 border-l-4 border-l-[#f7c037] shadow-2xs">
+                    <span className="w-2 h-2 rounded-full bg-[#41a0c8] shrink-0" />
                     {item}
                   </li>
                 ))}
@@ -1296,35 +1332,59 @@ export default function EdmsDemoPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-              {/* Internal Docs */}
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-                <h4 className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">
-                  Internally Generated Documents
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_210px_1fr] items-center gap-6 lg:gap-0 mb-8">
+              {/* Left: Internally Generated Documents with Spine */}
+              <div className="relative lg:pr-7 space-y-2.5">
+                <h4 className="text-xs uppercase tracking-wider font-bold text-[#1267a7] mb-3">
+                  Internally Generated
                 </h4>
-                <ul className="space-y-2">
-                  {USE_CASES[activeUseCase].internalDocs.map((doc, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-sm text-[#062039] font-medium">
-                      <FiCheckCircle className="w-4 h-4 text-[#1267a7] flex-shrink-0" />
-                      {doc}
-                    </li>
-                  ))}
-                </ul>
+                {/* Vertical Spine on Desktop */}
+                <div className="hidden lg:block absolute right-0 top-12 bottom-6 w-0.5 bg-[#1267a7]" />
+                {USE_CASES[activeUseCase].internalDocs.map((doc, idx) => (
+                  <div
+                    key={idx}
+                    className="relative flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-[#1267a7] text-sm text-[#062039] font-semibold"
+                  >
+                    <FiCheckCircle className="w-4 h-4 text-[#1267a7] flex-shrink-0" />
+                    <span>{doc}</span>
+                    <span className="hidden lg:block absolute -right-7 top-1/2 -translate-y-1/2 w-7 h-0.5 bg-[#1267a7]" />
+                  </div>
+                ))}
               </div>
 
-              {/* External Docs */}
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-                <h4 className="text-xs uppercase tracking-wider font-bold text-slate-500 mb-3">
-                  Externally Received Documents
+              {/* Center: Always-Visible Round Reference Transaction Anchor */}
+              <div className="relative flex items-center justify-center py-4 lg:py-0 lg:self-stretch">
+                {/* Horizontal gradient bridge across center */}
+                <div className="hidden lg:block absolute left-0 right-0 top-[54%] h-0.5 bg-gradient-to-r from-[#1267a7] via-[#41a0c8] to-[#f7c037]" />
+                <div className="lg:hidden w-0.5 h-6 bg-[#41a0c8] absolute -top-2 left-1/2 -translate-x-1/2" />
+                <div className="relative z-10 w-44 h-44 rounded-full bg-gradient-to-br from-[#eef9fd] via-[#d7effa] to-[#9eddf7] border-4 border-[#41a0c8] text-[#062039] shadow-[0_0_0_10px_rgba(158,221,247,0.28)] flex flex-col items-center justify-center text-center p-4 lg:mt-6">
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1267a7] mb-1">
+                    Reference Transaction
+                  </span>
+                  <b className="text-sm sm:text-base font-black text-[#062039] leading-snug">
+                    {USE_CASES[activeUseCase].refTx}
+                  </b>
+                </div>
+                <div className="lg:hidden w-0.5 h-6 bg-[#f7c037] absolute -bottom-2 left-1/2 -translate-x-1/2" />
+              </div>
+
+              {/* Right: Externally Received Documents with Spine */}
+              <div className="relative lg:pl-7 space-y-2.5">
+                <h4 className="text-xs uppercase tracking-wider font-bold text-[#d97706] mb-3">
+                  Externally Received
                 </h4>
-                <ul className="space-y-2">
-                  {USE_CASES[activeUseCase].externalDocs.map((doc, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-sm text-[#062039] font-medium">
-                      <FiCheckCircle className="w-4 h-4 text-[#41a0c8] flex-shrink-0" />
-                      {doc}
-                    </li>
-                  ))}
-                </ul>
+                {/* Vertical Spine on Desktop */}
+                <div className="hidden lg:block absolute left-0 top-12 bottom-6 w-0.5 bg-[#f7c037]" />
+                {USE_CASES[activeUseCase].externalDocs.map((doc, idx) => (
+                  <div
+                    key={idx}
+                    className="relative flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 border-l-4 border-l-[#f7c037] text-sm text-[#062039] font-semibold"
+                  >
+                    <span className="hidden lg:block absolute -left-7 top-1/2 -translate-y-1/2 w-7 h-0.5 bg-[#f7c037]" />
+                    <FiCheckCircle className="w-4 h-4 text-[#41a0c8] flex-shrink-0" />
+                    <span>{doc}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -1571,140 +1631,62 @@ export default function EdmsDemoPage() {
       </section>
 
       {/* =========================================================================
-          THE PEOPLE BEHIND IT (Real Leadership Photos with Upgraded Card Design)
+          INDUSTRY APPLICATIONS (TRUSTED ACROSS HIGH-VOLUME ENTERPRISES)
           ========================================================================= */}
-      <section id="team" className="py-20 lg:py-28 bg-white border-y border-slate-200">
+      <section id="industries" className="py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f1f2f2] border border-[#e3e3e3] text-[#1267a7] text-xs font-bold uppercase tracking-wider mb-3">
-              The People Behind It
+          <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+                <span>TAILORED FOR ENTERPRISE VERTICALS</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                Trusted Across High-Volume Supply Chains
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#062039] tracking-tight">
-              Built by people who have lived the audit.
-            </h2>
-            <p className="mt-4 text-slate-600 text-base sm:text-lg">
-              Decades of real-world leadership in corporate financial governance, statutory compliance, and enterprise SAP product engineering.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Govind Gagoria */}
-            <motion.div
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-[0_10px_30px_rgba(6,32,57,0.06)] hover:shadow-xl hover:border-[#41a0c8]/60 transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start gap-6 group"
-            >
-              <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shrink-0 border-2 border-slate-100 bg-[#f1f2f2] shadow-md group-hover:border-[#41a0c8] transition-colors relative">
-                <img
-                  src="/images/leaders/ceo_founder.webp"
-                  alt="Govind Gagoria"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  onError={(e) => {
-                    // Fallback if needed
-                    (e.target as HTMLImageElement).src = "/ceo_founder.png";
-                  }}
-                />
-              </div>
-
-              <div className="flex-1 text-center sm:text-left space-y-3">
-                <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
-                  <div>
-                    <h3 className="text-2xl font-black text-[#062039]">Govind Gagoria</h3>
-                    <p className="text-xs font-bold text-[#1267a7] uppercase tracking-wider mt-0.5">
-                      Founder & Chief Executive Officer
-                    </p>
-                  </div>
-                  <a
-                    href="https://www.linkedin.com/in/govindgagoria/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#1267a7] text-slate-700 hover:text-white text-xs font-semibold transition-colors"
-                  >
-                    <FiLinkedin className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Manufacturing",
+                  desc: "Connect purchase orders, GRNs, QA test certificates, and weighbridge records across plants.",
+                },
+                {
+                  title: "Pharmaceuticals",
+                  desc: "Ensure statutory Section 128, GMP, and batch dossier audit readiness at the click of a button.",
+                },
+                {
+                  title: "Automotive",
+                  desc: "Unify high-frequency component vendor invoices, E-Way bills, and MIGO postings automatically.",
+                },
+                {
+                  title: "Retail & FMCG",
+                  desc: "Index thousands of daily distributor POs, proofs of delivery, and tax credit records with sub-second search.",
+                },
+              ].map((ind, i) => (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
+                >
+                  <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
                 </div>
-
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Over 20 years in corporate finance leadership and financial compliance. Founded Auggit in 2017 to eliminate
-                  audit scrambles, eradicate paper chaos, and automate document linkage into core ERP accounting records.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Sudeesh Kuttykrishnan */}
-            <motion.div
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-[0_10px_30px_rgba(6,32,57,0.06)] hover:shadow-xl hover:border-[#41a0c8]/60 transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start gap-6 group"
-            >
-              <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shrink-0 border-2 border-slate-100 bg-[#f1f2f2] shadow-md group-hover:border-[#41a0c8] transition-colors relative">
-                <img
-                  src="/images/leaders/cto.webp"
-                  alt="Sudeesh Kuttykrishnan"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-
-              <div className="flex-1 text-center sm:text-left space-y-3">
-                <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
-                  <div>
-                    <h3 className="text-2xl font-black text-[#062039]">Sudeesh Kuttykrishnan</h3>
-                    <p className="text-xs font-bold text-[#1267a7] uppercase tracking-wider mt-0.5">
-                      Chief Solutions Officer
-                    </p>
-                  </div>
-                  <a
-                    href="https://www.linkedin.com/in/sudeeshk/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#1267a7] text-slate-700 hover:text-white text-xs font-semibold transition-colors"
-                  >
-                    <FiLinkedin className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                </div>
-
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  About 30 years in enterprise software product management and technical architecture, including 23 years
-                  directly leading product solutions at SAP, architecting enterprise-grade compliance for global conglomerates.
-                </p>
-              </div>
-            </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          FAQ ACCORDION
+          FAQ ACCORDION (GATE PASS FAQ DESIGN)
           ========================================================================= */}
-      <section id="faq" className="py-20 lg:py-28 bg-[#f8fafc]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f1f2f2] border border-[#e3e3e3] text-[#1267a7] text-xs font-bold uppercase tracking-wider mb-3">
-              FAQ
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#062039] tracking-tight">
-              Questions we hear most
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {FAQS.map((faq, i) => (
-              <details
-                key={i}
-                className="group bg-white rounded-2xl border border-slate-200/90 shadow-2xs open:shadow-md transition-all duration-200 overflow-hidden"
-              >
-                <summary className="flex items-center justify-between p-6 cursor-pointer font-bold text-base text-[#062039] select-none hover:text-[#1267a7] transition-colors">
-                  <span>{faq.q}</span>
-                  <FiChevronDown className="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform duration-200 flex-shrink-0 ml-4" />
-                </summary>
-                <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProductFaqSection
+        id="faq"
+        title="Auggit eDMS FAQs"
+        subtitle="Common questions about transaction linking, cloud security, SAP connectivity, and statutory audits."
+        faqs={FAQS}
+        className="bg-[#f8fafc]"
+      />
 
     </div>
   );

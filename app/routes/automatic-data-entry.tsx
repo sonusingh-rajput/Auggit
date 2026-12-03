@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiMail,
   FiFileText,
@@ -1117,6 +1118,81 @@ export default function AutomaticDataEntryPage() {
             </div>
           </div>
         </section>
+
+        {/* ─────────────────────────────────────────────────────────────
+          7B. INDUSTRY APPLICATIONS
+          ───────────────────────────────────────────────────────────── */}
+        <section id="industries" className="scroll-mt-24 py-20 sm:py-24 bg-[#f8fafc]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+              <div className="text-center max-w-3xl mx-auto mb-10">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+                  <span>TAILORED FOR ENTERPRISE VERTICALS</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                  Trusted Across High-Volume Finance &amp; Accounting
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  {
+                    title: "Distribution & Trading",
+                    desc: "Ingest emailed vendor bills and auto-post thousands of Tally & ERP purchase vouchers accurately.",
+                  },
+                  {
+                    title: "Manufacturing",
+                    desc: "Extract multi-line GST invoices, freight notes, and raw material bills without manual re-keying.",
+                  },
+                  {
+                    title: "Retail & E-Commerce",
+                    desc: "Centralize vendor billing across branches with automated OCR extraction and direct document attachment.",
+                  },
+                  {
+                    title: "Logistics & Services",
+                    desc: "Process high-frequency transporter invoices and branch expense vouchers with zero human typing errors.",
+                  },
+                ].map((ind, i) => (
+                  <div
+                    key={i}
+                    className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
+                  >
+                    <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ─────────────────────────────────────────────────────────────
+          7C. FAQS SECTION (MATCHING GATE PASS FAQ DESIGN)
+          ───────────────────────────────────────────────────────────── */}
+        <ProductFaqSection
+          id="faq"
+          title="Automatic Data Entry FAQs"
+          subtitle="Common questions about email document ingestion, OCR accuracy, and automated ERP/Tally posting."
+          faqs={[
+            {
+              q: "What is Auggit ADE?",
+              a: "Auggit ADE (Automatic Data Entry) automates the extraction and transfer of relevant business information from emailed PDFs, scans, and invoices directly into Tally, SAP, or other ERPs—eliminating repetitive manual keying.",
+            },
+            {
+              q: "Can Auggit ADE automate accounting entries from documents?",
+              a: "Yes. Auggit ADE extracts supplier, invoice number, tax breakdowns, and ledger fields from supported documents, runs configured validation checks, and transfers the entry directly into your accounting platform.",
+            },
+            {
+              q: "Which documents can Auggit ADE use for automated Tally and ERP entry?",
+              a: "Auggit ADE supports supplier invoices, utility bills, freight bills, credit/debit notes, and accounting-related records, customized around your ledger and voucher configurations.",
+            },
+            {
+              q: "How does Auggit ADE improve data accuracy and traceability?",
+              a: "Automated field mapping and validation rules prevent human typing and transcription errors while attaching the original source document directly to the posted transaction.",
+            },
+          ]}
+          className="bg-white border-t border-slate-200"
+        />
 
         {/* ─────────────────────────────────────────────────────────────
           8. ENTERPRISE CTA

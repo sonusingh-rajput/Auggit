@@ -253,7 +253,7 @@ export default function Navbar() {
                   <div className="space-y-2">
                     {/* eDMS */}
                     <Link
-                      to="/product/edms"
+                      to="/product/automation-suite/edms-demo"
                       onClick={() => setActiveDropdown(null)}
                       className="p-3 rounded-2xl bg-slate-50/80 hover:bg-[#9eddf7]/20 border border-slate-200/80 hover:border-[#41a0c8] transition-all group flex items-start gap-3"
                     >
@@ -569,7 +569,7 @@ export default function Navbar() {
                     >
                       {/* eDMS */}
                       <Link
-                        to="/product/edms"
+                        to="/product/automation-suite/edms-demo"
                         onClick={() => setMobileMenuOpen(false)}
                         className="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#41a0c8] flex items-center gap-3 transition-all"
                       >

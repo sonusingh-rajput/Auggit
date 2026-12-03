@@ -1,6 +1,7 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiArrowRight,
   FiChevronDown,
@@ -14,7 +15,6 @@ import {
   FiUsers,
   FiActivity,
   FiCheck,
-  FiHelpCircle,
   FiDatabase,
   FiSearch,
   FiAlertCircle,
@@ -80,12 +80,7 @@ const faqs = [
 ];
 
 export default function AutomationSuite() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [flippedWorkflow, setFlippedWorkflow] = useState<number | null>(null);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq((prev) => (prev === index ? null : index));
-  };
 
   const toggleWorkflowFlip = (index: number) => {
     setFlippedWorkflow((prev) => (prev === index ? null : index));
@@ -578,7 +573,7 @@ export default function AutomationSuite() {
                 desc: "Keep documents, emails and approvals connected to business processes, with organised records and easier retrieval.",
                 tag: "CENTRAL DOCUMENT VIEW",
                 icon: FiPaperclip,
-                link: "/product/edms",
+                link: "/product/automation-suite/edms-demo",
               },
               {
                 title: "Document Digitisation & OCR",
@@ -609,27 +604,31 @@ export default function AutomationSuite() {
                 link: "/product/automation-suite/edms-demo",
               },
             ].map((module, i) => (
-              <motion.article
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="bg-white rounded-3xl p-7 border border-slate-200 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between group"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-sky-50 text-[#1267a7] border border-sky-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                    <module.icon className="w-6 h-6" />
+                <Link
+                  to={module.link}
+                  className="h-full bg-white rounded-3xl p-7 border border-slate-200 shadow-xs hover:shadow-xl hover:border-[#41a0c8]/60 hover:-translate-y-1 transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-2xl bg-sky-50 text-[#1267a7] border border-sky-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                      <module.icon className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-bold text-[#062039] group-hover:text-[#1267a7] transition-colors mb-2">{module.title}</h3>
+                    <p className="text-sm text-slate-500 leading-relaxed mb-6">{module.desc}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-[#062039] mb-2">{module.title}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed mb-6">{module.desc}</p>
-                </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#41a0c8]">
-                  <span>{module.tag}</span>
-                  <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </motion.article>
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#41a0c8]">
+                    <span>{module.tag}</span>
+                    <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -1126,84 +1125,62 @@ export default function AutomationSuite() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          9. FAQS SECTION
+          8B. INDUSTRY APPLICATIONS
           ───────────────────────────────────────────────────────────── */}
-      <section id="faqs" className="scroll-mt-24 py-20 sm:py-28 bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f1f2f2] border border-[#e3e3e3] text-[#41a0c8] text-xs font-bold uppercase tracking-wider shadow-2xs mb-4">
-              <FiHelpCircle className="w-3.5 h-3.5 text-[#f7c037]" />
-              <span>Knowledge Base</span>
+      <section id="industries" className="scroll-mt-24 py-20 sm:py-24 bg-[#f8fafc] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+                <span>TAILORED FOR ENTERPRISE VERTICALS</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                Trusted Across High-Volume Supply Chains
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#062039] tracking-tight">
-              Automation Suite FAQs
-            </h2>
-            <p className="mt-4 text-slate-600 text-base sm:text-lg">
-              Common questions about deploying, integrating and scaling the AUGGIT Automation Suite.
-            </p>
-          </motion.div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden transition-all"
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Manufacturing",
+                  desc: "Unify gate passes, weighbridge slips, supplier KYC, and MIRO invoice matching across plants.",
+                },
+                {
+                  title: "Automotive & OEMs",
+                  desc: "Synchronize just-in-time part deliveries, ASN gate checks, and high-volume AP postings.",
+                },
+                {
+                  title: "Pharmaceuticals",
+                  desc: "Maintain 21 CFR & GMP-grade traceability across vendor qualification, batches, and QA records.",
+                },
+                {
+                  title: "FMCG & Retail",
+                  desc: "Accelerate nationwide vendor onboarding, POD reconciliations, and automated ERP bookkeeping.",
+                },
+              ].map((ind, i) => (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 transition-colors"
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <span className="w-7 h-7 rounded-lg bg-sky-50 text-[#1267a7] border border-sky-100 flex items-center justify-center font-black text-xs shrink-0">
-                        {faq.num}
-                      </span>
-                      <span className="text-base sm:text-lg font-bold text-[#062039]">
-                        {faq.q}
-                      </span>
-                    </div>
-                    <motion.div
-                      animate={{ rotate: isOpen ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0"
-                    >
-                      <FiChevronDown className="w-4 h-4" />
-                    </motion.div>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pl-16">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
+                  <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          9. FAQS SECTION (MATCHING GATE PASS FAQ DESIGN)
+          ───────────────────────────────────────────────────────────── */}
+      <ProductFaqSection
+        id="faqs"
+        title="Automation Suite FAQs"
+        subtitle="Common questions about deploying, integrating and scaling the AUGGIT Automation Suite."
+        faqs={faqs.map(({ q, a }) => ({ q, a }))}
+        className="bg-white border-b border-slate-200"
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           10. BOTTOM CTA BANNER

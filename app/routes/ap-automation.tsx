@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import ProductFaqSection from "../components/common/ProductFaqSection";
 import {
   FiCheckCircle,
   FiArrowRight,
@@ -1142,6 +1143,85 @@ export default function ApAutomationPage() {
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          9B. INDUSTRY APPLICATIONS
+          ───────────────────────────────────────────────────────────── */}
+      <section id="industries" className="scroll-mt-24 py-20 sm:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="p-8 sm:p-12 lg:p-14 rounded-[32px] bg-gradient-to-br from-[#0a2d4d] via-[#0e3f69] to-[#126ca8] text-white shadow-2xl relative overflow-hidden">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#f7c037] text-xs font-bold uppercase tracking-widest shadow-sm mb-4">
+                <span>TAILORED FOR ENTERPRISE VERTICALS</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                Trusted Across High-Volume AP Operations
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Manufacturing",
+                  desc: "Automate 3-way PO, MIGO, and MIRO invoice matching across raw material and spare vendors.",
+                },
+                {
+                  title: "Automotive & OEMs",
+                  desc: "Clear thousands of daily ancillary bills and debit/credit adjustments with zero backlog.",
+                },
+                {
+                  title: "Pharmaceuticals",
+                  desc: "Maintain strict financial audit trails, GST input verification, and quality hold controls.",
+                },
+                {
+                  title: "Retail & FMCG",
+                  desc: "Eliminate manual voucher entry across multi-location warehouses and nationwide suppliers.",
+                },
+              ].map((ind, i) => (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs hover:bg-white/15 transition-all"
+                >
+                  <h3 className="text-lg font-bold text-white mb-2">{ind.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{ind.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          9C. FAQS SECTION (MATCHING GATE PASS FAQ DESIGN)
+          ───────────────────────────────────────────────────────────── */}
+      <ProductFaqSection
+        id="faq"
+        title="AP Process Automation FAQs"
+        subtitle="Common questions about OCR invoice extraction, 2-way/3-way matching, and SAP MIGO/MIRO posting."
+        faqs={[
+          {
+            q: "What is Auggit AP Process Automation?",
+            a: "Auggit AP Process Automation streamlines supplier invoice processing through AI-enabled data extraction, two-way or three-way matching of PO, GRN, and invoice, discrepancy identification, and automated SAP MIRO posting workflows.",
+          },
+          {
+            q: "Can Auggit automatically extract data from supplier invoices?",
+            a: "Yes. Auggit uses OCR and intelligent document extraction to capture supplier details, invoice numbers, tax breakdowns, HSN/SAC codes, PO references, and line-item amounts accurately.",
+          },
+          {
+            q: "Can Auggit match invoices with purchase orders and goods receipts?",
+            a: "Yes. Auggit performs automated two-way (PO vs. Invoice) and three-way (PO vs. GRN/MIGO vs. Invoice) matching, flagging quantity, rate, or tax discrepancies before finance approval.",
+          },
+          {
+            q: "Can Auggit process invoices in SAP?",
+            a: "Yes. Approved invoices pass validation checks and trigger automated or parked posting into SAP MIRO / FB60 while attaching the supporting invoice record to the SAP transaction.",
+          },
+          {
+            q: "Can Auggit identify missing supporting documents for an invoice?",
+            a: "Yes. Auggit verifies required supporting documents—such as GRNs, E-Way bills, weighment slips, and quality certificates—and alerts teams when anything is missing prior to payment.",
+          },
+        ]}
+        className="bg-[#f8fafc] border-t border-slate-200"
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           10. FINAL CTA BANNER (DARK NAVY LIKE AUGGIT AUTOMATION SUITE)

@@ -32,23 +32,20 @@ export default function SlaiceProductSection() {
     <section
       id="featured-slaice"
       ref={sectionRef}
-      className={`relative overflow-hidden py-10 sm:py-14 px-6 lg:px-16 border-b transition-colors duration-700 ease-in-out ${
-        isInView
+      className={`relative overflow-hidden py-10 sm:py-14 px-6 lg:px-16 border-b transition-colors duration-700 ease-in-out ${isInView
           ? "bg-[#eaf4fc] border-[#c2e2f5]"
           : "bg-white border-[#e3e3e3]"
-      } text-[#353535]`}
+        } text-[#353535]`}
     >
       {/* Background Accent Gradients */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div
-          className={`absolute top-1/4 -left-20 w-80 h-80 rounded-full blur-3xl transition-all duration-700 ${
-            isInView ? "bg-[#41a0c8]/30 scale-125" : "bg-[#9eddf7]/15 scale-100"
-          }`}
+          className={`absolute top-1/4 -left-20 w-80 h-80 rounded-full blur-3xl transition-all duration-700 ${isInView ? "bg-[#41a0c8]/30 scale-125" : "bg-[#9eddf7]/15 scale-100"
+            }`}
         />
         <div
-          className={`absolute bottom-10 right-10 w-96 h-96 rounded-full blur-3xl transition-all duration-700 ${
-            isInView ? "bg-[#38bdf8]/20 scale-125" : "bg-[#ffeda0]/15 scale-100"
-          }`}
+          className={`absolute bottom-10 right-10 w-96 h-96 rounded-full blur-3xl transition-all duration-700 ${isInView ? "bg-[#38bdf8]/20 scale-125" : "bg-[#ffeda0]/15 scale-100"
+            }`}
         />
       </div>
 
@@ -64,9 +61,8 @@ export default function SlaiceProductSection() {
         >
           <div className="relative w-full max-w-2xl group">
             <div
-              className={`absolute inset-0 rounded-3xl blur-2xl -z-10 transition-all duration-500 ${
-                isInView ? "bg-[#41a0c8]/25 scale-105" : "bg-[#41a0c8]/15 scale-100"
-              }`}
+              className={`absolute inset-0 rounded-3xl blur-2xl -z-10 transition-all duration-500 ${isInView ? "bg-[#41a0c8]/25 scale-105" : "bg-[#41a0c8]/15 scale-100"
+                }`}
             />
 
             <div className="relative bg-white rounded-3xl p-2 sm:p-3 border border-[#e3e3e3] shadow-[0_20px_50px_rgba(6,32,57,0.12)] overflow-hidden aspect-video">
@@ -147,7 +143,7 @@ export default function SlaiceProductSection() {
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#062039] leading-[1.18]">
             Simplify Reporting and Meet &nbsp;
             <span className="bg-gradient-to-r from-[#41a0c8] via-[#1267a7] to-[#062039] bg-clip-text text-transparent">
-                Complainces
+              Complainces
             </span>
           </h2>
 
@@ -157,7 +153,7 @@ export default function SlaiceProductSection() {
           </p>
 
           {/* 3 Pillar Tags (PDF Page 6: Data Slicing | Data Migration | Data Transformation) */}
-          <div className="flex flex-wrap gap-2 pt-1 text-xs font-bold">
+          {/* <div className="flex flex-wrap gap-2 pt-1 text-xs font-bold">
             <span className="px-3 py-1 rounded-lg bg-blue-50 text-[#1267a7] border border-blue-200">
               Data Slicing
             </span>
@@ -167,7 +163,7 @@ export default function SlaiceProductSection() {
             <span className="px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
               Data Transformation
             </span>
-          </div>
+          </div> */}
 
           {/* Staggered Features Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
