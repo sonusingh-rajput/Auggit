@@ -184,7 +184,7 @@ export default function GatePassPage() {
             >
               <div className="relative group rounded-3xl p-2 sm:p-3 bg-gradient-to-br from-[#41a0c8]/30 via-white/10 to-[#1267a7]/30 border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-sm overflow-hidden">
                 <img
-                  src="/images/gate-pass/gate-pass-1.png"
+                  src="/images/gate-pass/gatepass.png"
                   alt="AUGGIT Gate Pass infographic showing material inward, sales dispatch, RGP, NRGP, weighment and eDMS, with SAP integration"
                   className="w-full h-auto object-contain rounded-2xl shadow-inner transition-transform duration-500 group-hover:scale-[1.02]"
                 />
