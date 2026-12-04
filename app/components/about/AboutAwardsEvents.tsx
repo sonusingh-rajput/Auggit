@@ -55,8 +55,8 @@ const events = [
     edition: "Flagship Keynote & Exhibition",
     date: "21-22 Aug 26",
     location: "White petals, Palace Ground Bangalore ",
-    booth: "15",
-    highlight: "Keynote on Autonomous ERP Workflows",
+    //booth: "15",
+    highlight: "ICAI India - Bengaluru Branch CA event",
     image: "/images/events/event3.jpeg",
   },
   {
@@ -64,8 +64,8 @@ const events = [
     edition: "Executive Panel & Masterclass",
     date: "21 July 26",
     location: "Radisson Blu Mumbai International Airport",
-    booth: "",
-    highlight: "Session on Audit Trails & MCA Compliance",
+    //booth: "",
+    highlight: "CFO & CIOs from Industries",
     image: "/images/events/event1.jpeg",
   },
   {
@@ -73,8 +73,8 @@ const events = [
     edition: "Enterprise Technology Showcase",
     date: "26th–27th June 26",
     location: "Bharat Mandapam, New Delhi",
-    booth: "",
-    highlight: "Demonstrating SLaiCE real-time SAP data slicing",
+   // booth: "",
+    highlight: "ICAI India – Delhi – National Event for CA's",
     image: "/images/events/event32.jpeg",
   },
   {
@@ -82,8 +82,8 @@ const events = [
     edition: "Enterprise Technology Showcase",
     date: "13th-14th  June 26",
     location: "Pune, Maharashtra",
-    booth: "",
-    highlight: "Demonstrating SLaiCE real-time SAP data slicing",
+    //booth: "",
+    highlight: "Company Secretaries & Industry Leaders ",
     image: "/images/events/event7.jpeg",
   }
 ];
