@@ -113,14 +113,14 @@ export default function AutomationSuite() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06]">
-                AUGGIT{" "}
+                AUGGIT{" "} <br/>
                 <span className="bg-gradient-to-r from-[#41a0c8] via-[#9eddf7] to-[#10b981] bg-clip-text text-transparent">
                   Automation Suite
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
-                <strong className="text-white font-bold">Automate. Simplify. Analyze. Audit.</strong>{" "}
+                <strong className="text-white font-bold">Automate. Simplify. Analyze. Audit.<br/> </strong>{" "}
                 A unified platform that enables organizations to simplify, automate and manage
                 business operations across the enterprise.
               </p>
@@ -155,41 +155,12 @@ export default function AutomationSuite() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="lg:col-span-6"
             >
-              <div className="p-6 sm:p-8 rounded-[32px] border border-white/20 bg-gradient-to-br from-white/15 via-white/5 to-white/10 backdrop-blur-md shadow-[0_25px_70px_rgba(0,19,38,0.35)] relative overflow-hidden">
-                <div className="text-center font-bold text-sm sm:text-base text-sky-100 mb-5">
-                  One connected business ecosystem
-                </div>
-
-                {/* Central Suite Core */}
-                <div className="w-56 mx-auto mb-6 p-4 text-center rounded-2xl bg-gradient-to-r from-[#087fc1] to-[#25c5d5] text-white shadow-[0_12px_30px_rgba(0,165,201,0.35)]">
-                  <small className="block text-[10px] tracking-widest uppercase font-extrabold opacity-90 mb-0.5">
-                    INTELLIGENT OPERATIONS
-                  </small>
-                  <b className="text-base sm:text-lg font-black block leading-tight">
-                    AUGGIT Automation Suite
-                  </b>
-                </div>
-
-                {/* 6 Connected Nodes */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {[
-                    { title: "Vendor", sub: "Onboarding", icon: FiUsers },
-                    { title: "Procurement", sub: "PO & Invoices", icon: FiFileText },
-                    { title: "Gate Pass", sub: "Material Movement", icon: FiTruck },
-                    { title: "Weighbridge", sub: "Weight Capture", icon: FiSliders },
-                    { title: "Documents", sub: "Capture & Tagging", icon: FiPaperclip },
-                    { title: "Approvals", sub: "Review & Control", icon: FiCheckCircle },
-                  ].map((node, i) => (
-                    <div
-                      key={i}
-                      className="p-3.5 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 transition-all text-center group"
-                    >
-                      <node.icon className="w-5 h-5 mx-auto mb-1.5 text-[#9eddf7] group-hover:scale-110 transition-transform" />
-                      <div className="text-xs font-bold text-white">{node.title}</div>
-                      <small className="text-[10px] text-slate-300 block">{node.sub}</small>
-                    </div>
-                  ))}
-                </div>
+                <div className="relative group rounded-3xl p-2 sm:p-3 bg-gradient-to-br from-[#41a0c8]/30 via-white/10 to-[#1267a7]/30 border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.4)] backdrop-blur-sm overflow-hidden">
+                <img
+                src="/hero_image/automationsuite.png"
+                alt="Automation Suite Overview"
+                />
+             
               </div>
             </motion.div>
           </div>

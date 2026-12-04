@@ -143,99 +143,59 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Services & Solutions Column */}
+        {/* Company Column */}
         <div className="space-y-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-white border-l-2 border-[#41a0c8] pl-2.5">
-            Services & Solutions
+            Company
           </h4>
           <ul className="space-y-2 text-xs text-[#9eddf7]/70">
             <li>
-              <a href="/services" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> SAP Integrations Service
-              </a>
-            </li>
-            <li>
-              <a href="/services" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> SAP Consulting Service
-              </a>
-            </li>
-            <li>
-              <a href="/services" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> RISE Server Memory Control
-              </a>
-            </li>
-            <li>
-              <a href="/services" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Migration Advisory (Brown/Green/Blue)
-              </a>
-            </li>
-            <li>
               <a href="/solutions" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Manufacturing Solutions
+                <span className="text-[#41a0c8]">›</span> Industries
               </a>
             </li>
             <li>
-              <a href="/solutions" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Automotive & OEM Solutions
-              </a>
-            </li>
-            <li>
-              <a href="/solutions" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Airports & Aviation Logistics
+              <a href="/about" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> About Us
               </a>
             </li>
             <li>
               <a href="/partner-with-us" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Reseller Partners
+                <span className="text-[#41a0c8]">›</span> Partner With Us
               </a>
             </li>
           </ul>
         </div>
 
-        {/* Resources & Support Column */}
+        {/* Resources Column */}
         <div className="space-y-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-white border-l-2 border-[#41a0c8] pl-2.5">
-            Resources & Legal
+            Resources
           </h4>
           <ul className="space-y-2 text-xs text-[#9eddf7]/70">
+            <li>
+              <a href="/blog" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Blogs
+              </a>
+            </li>
+            <li>
+              <a href="/faq" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> FAQs
+              </a>
+            </li>
+            <li>
+              <a href="/casestudy" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Case Studies
+              </a>
+            </li>
             <li>
               <a href="/research" className="hover:text-white transition-colors flex items-center gap-1 group">
                 <span className="text-[#41a0c8]">›</span> Research Articles
               </a>
             </li>
             <li>
-              <a href="/casestudy" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Customer Case Studies
-              </a>
-            </li>
-            <li>
-              <a href="/usecase" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Selective Slicing Use Cases
-              </a>
-            </li>
-            <li>
-              <a href="/faq" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Compliance & Product FAQs
-              </a>
-            </li>
-            <li>
-              <a href="/blog" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Enterprise Insights & Blog
-              </a>
-            </li>
-            <li>
-              <a href="/about" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> About Us & Leadership
-              </a>
-            </li>
-            <li>
-              <a href="/contact" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Contact & Office Locations
-              </a>
-            </li>
-            <li>
-              <a href="/sitemap" className="hover:text-white transition-colors flex items-center gap-1 group font-semibold text-[#f7c037]">
-                <span className="text-[#f7c037]">›</span> Complete Website Sitemap
+              <a href="/sitemap" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Sitemap
               </a>
             </li>
           </ul>
