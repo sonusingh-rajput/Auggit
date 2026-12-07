@@ -30,7 +30,7 @@ import { SiSap } from "react-icons/si";
 // Colorful brand modules for Automation Suite
 const automationModules = [
   {
-    href: "/book-poc",
+    href: "/product/automation-suite/edms-demo",
     icon: FiCalendar,
     label: "EDMS - Request a Demo",
     color: "bg-sky-50 text-[#41a0c8] border-sky-200/70 group-hover/mod:bg-[#41a0c8] group-hover/mod:text-white",

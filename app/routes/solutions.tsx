@@ -144,7 +144,7 @@ export default function SolutionsPage() {
         </div>
 
         {/* Industry categories */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div id="industries" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 scroll-mt-24">
           {industries.map((item, idx) => (
             <Link
               key={item.id}

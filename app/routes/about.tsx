@@ -12,7 +12,7 @@ import AboutCareers from "~/components/about/AboutCareers";
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#ffffff] via-[#f1f2f2]/60 to-[#ffffff] text-[#353535] relative overflow-hidden py-8 sm:py-10 px-4 sm:px-6 lg:px-12 space-y-12 sm:space-y-16">
+    <div id="about-us" className="min-h-screen bg-gradient-to-b from-[#ffffff] via-[#f1f2f2]/60 to-[#ffffff] text-[#353535] relative overflow-hidden py-8 sm:py-10 px-4 sm:px-6 lg:px-12 space-y-12 sm:space-y-16 scroll-mt-24">
       
       {/* Background Soft Glow Orbs */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[450px] bg-gradient-to-tr from-[#9eddf7]/20 via-[#41a0c8]/10 to-transparent rounded-full blur-[100px] pointer-events-none -z-10" />
