@@ -254,11 +254,11 @@ export default function PartnerWithUsPage() {
               />
               <span>
                 I agree to the{" "}
-                <a href="https://www.auggit.com/terms-and-conditions/" target="_blank" rel="noopener noreferrer" className="text-[#41a0c8] underline">
+                <a href="/terms-and-conditions/" target="_blank" rel="noopener noreferrer" className="text-[#41a0c8] underline">
                   Terms and Conditions
                 </a>{" "}
                 and{" "}
-                <a href="https://www.auggit.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-[#41a0c8] underline">
+                <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-[#41a0c8] underline">
                   Privacy Policy
                 </a>
               </span>

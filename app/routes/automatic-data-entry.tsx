@@ -103,7 +103,7 @@ export default function AutomaticDataEntryPage() {
                     <FiArrowRight className="w-4 h-4" />
                 </button>
                 <Link
-                  to="https://auggit.vercel.app/book-poc"
+                  to="/book-poc"
                   className="px-7 py-3.5 rounded-xl bg-[#f7c037] hover:bg-[#eab308] text-[#062039] font-extrabold text-sm shadow-[0_8px_20px_rgba(247,192,55,0.25)] hover:scale-105 transition-all flex items-center gap-2"
                 >
                   <span>Request Live Demo</span>
@@ -1219,7 +1219,7 @@ export default function AutomaticDataEntryPage() {
 
               <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
                 <Link
-                  to="https://auggit.vercel.app/book-poc"
+                  to="/book-poc"
                   className="px-9 py-4 rounded-full bg-[#f7c037] hover:bg-[#eab308] text-[#062039] font-black text-sm uppercase tracking-wider shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
                 >
                   <span>Request Live Demo</span>
