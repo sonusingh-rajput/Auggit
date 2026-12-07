@@ -261,7 +261,7 @@ export default function ApAutomationPage() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
-                  to="https://auggit.vercel.app/book-poc"
+                  to="/book-poc"
                   className="px-7 py-3.5 rounded-xl bg-[#f7c037] hover:bg-[#e5b02a] text-[#062039] font-bold text-sm shadow-[0_8px_24px_rgba(247,192,55,0.3)] hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
                 >
                   <span>Book a Demo</span>
@@ -1256,7 +1256,7 @@ export default function ApAutomationPage() {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4 sm:pt-6">
               <Link
-                to="https://auggit.vercel.app/book-poc"
+                to="/book-poc"
                 className="px-8 py-4 rounded-full bg-[#f7c037] hover:bg-[#eab327] text-[#062039] font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 flex items-center gap-2"
               >
                 <span>REQUEST A DEMO</span>

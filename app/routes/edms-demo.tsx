@@ -466,7 +466,7 @@ export default function EdmsDemoPage() {
               {/* Action Buttons */}
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
                 <Link
-                  to="https://auggit.vercel.app/book-poc"
+                  to="/book-poc"
                   className="px-8 py-4 rounded-xl bg-[#f7c037] hover:bg-[#eab308] text-gray-950 font-bold text-base shadow-lg shadow-[#f7c037]/20 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center gap-2"
                 >
                   Request a Demo

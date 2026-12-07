@@ -166,7 +166,7 @@ export default function GatePassPage() {
                   <FiChevronDown className="w-4 h-4 text-[#9eddf7]" />
                 </button>
                 <Link
-                  to="https://auggit.vercel.app/book-poc"
+                  to="/book-poc"
                   className="px-7 py-3.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-sm shadow-[0_8px_24px_rgba(16,185,129,0.3)] hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
                 >
                   <span>Request a Demo</span>
@@ -1381,7 +1381,7 @@ export default function GatePassPage() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
-              to="https://auggit.vercel.app/book-poc"
+              to="/book-poc"
               className="px-9 py-4 rounded-full bg-[#f7c037] hover:bg-[#eab308] text-[#062039] font-black text-sm uppercase tracking-wider shadow-2xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
             >
               <span>Request a Demo</span>
