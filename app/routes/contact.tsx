@@ -7,6 +7,7 @@ import { getCountries, getCountryCallingCode } from "libphonenumber-js";
 import { FiSend, FiMapPin, FiPhone, FiMail, FiCheckCircle, FiAlertCircle } from "react-icons/fi";
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
+import { openSalesEmailDraft } from "~/utils/sales-email";
 
 // Zod Validation Schema
 const contactSchema = z.object({
@@ -46,7 +47,14 @@ export default function ContactPage() {
   });
 
   const onSubmit = (data: ContactFormValues) => {
-    console.log("Validated Form Submission:", data);
+    openSalesEmailDraft("Website contact request", {
+      Name: data.name,
+      Company: data.company,
+      Phone: `${data.countryCode} ${data.phone}`,
+      Email: data.email,
+      Subject: data.subject,
+      Message: data.message,
+    });
     setSubmitted(true);
   };
 
@@ -327,9 +335,9 @@ export default function ContactPage() {
                   <FiCheckCircle className="w-10 h-10" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-2xl font-bold text-[#062039]">Message Sent Successfully!</h3>
+                  <h3 className="text-2xl font-bold text-[#062039]">Contact Email Draft Ready</h3>
                   <p className="text-[#353535] text-sm max-w-sm mx-auto">
-                    Thank you for reaching out. Our support team will review your requirements and get back to you shortly.
+                  Your email app should open with your message addressed to sales@auggit.com. Send the draft to complete your request.
                   </p>
                 </div>
                 <button

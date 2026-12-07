@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiBriefcase, FiMapPin, FiClock, FiArrowRight, FiCheckCircle, FiX, FiMail } from "react-icons/fi";
+import { openSalesEmailDraft } from "~/utils/sales-email";
 
 interface JobRole {
   title: string;
@@ -49,17 +50,16 @@ export default function AboutCareers() {
 
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();
+    openSalesEmailDraft("Career application", {
+      Role: selectedRole ?? "",
+      Name: candidateName,
+      Email: candidateEmail,
+    });
     setSubmitted(true);
-    setTimeout(() => {
-      setSelectedRole(null);
-      setSubmitted(false);
-      setCandidateEmail("");
-      setCandidateName("");
-    }, 2000);
   };
 
   return (
-    <section className="relative py-12 sm:py-16 bg-gradient-to-br from-[#062039] to-[#041221] text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/10 overflow-hidden">
+    <section id="careers" className="relative py-12 sm:py-16 bg-gradient-to-br from-[#062039] to-[#041221] text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/10 overflow-hidden scroll-mt-24">
       {/* Background glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#41a0c8]/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -162,9 +162,9 @@ export default function AboutCareers() {
               {submitted ? (
                 <div className="text-center py-8 space-y-3">
                   <FiCheckCircle className="w-12 h-12 text-emerald-400 mx-auto" />
-                  <h4 className="text-xl font-bold">Application Received!</h4>
+                  <h4 className="text-xl font-bold">Application Email Draft Ready</h4>
                   <p className="text-xs text-slate-300">
-                    Thank you, {candidateName}. Our talent acquisition team will review your credentials and contact you at {candidateEmail}.
+                    Your email app should open with your application addressed to sales@auggit.com. Send the draft to complete your application.
                   </p>
                 </div>
               ) : (

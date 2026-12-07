@@ -1,22 +1,19 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiDownload, FiCheckCircle, FiMail, FiFileText } from "react-icons/fi";
+import { openSalesEmailDraft } from "~/utils/sales-email";
 
 export default function AboutBrochureDownload() {
   const [email, setEmail] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
 
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      setEmail("");
-    }, 600);
+    openSalesEmailDraft("Brochure request", { "Requested delivery email": email });
+    setIsSuccess(true);
+    setEmail("");
   };
 
   return (
@@ -61,7 +58,7 @@ export default function AboutBrochureDownload() {
                 Download the brochure
               </h3>
               <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                Discover our story, expertise, services, and the approach that drive our success. Enter your email and a high-resolution copy will be sent to your inbox.
+                Discover our story, expertise, services, and the approach that drive our success. Enter your email to request a high-resolution copy.
               </p>
             </div>
 
@@ -73,10 +70,10 @@ export default function AboutBrochureDownload() {
               >
                 <div className="flex items-center gap-2.5 font-bold text-sm">
                   <FiCheckCircle className="w-5 h-5 text-emerald-600 flex-shrink-0" />
-                  <span>Brochure Sent Successfully!</span>
+                  <span>Brochure Request Email Draft Ready</span>
                 </div>
                 <p className="text-xs text-emerald-700 leading-relaxed">
-                  The Auggit Corporate & Enterprise Solutions Brochure has been dispatched to your email. Check your inbox or spam folder in a moment.
+                  Your email app should open with your brochure request addressed to sales@auggit.com. Send the draft to complete your request.
                 </p>
                 <button
                   type="button"
@@ -102,15 +99,14 @@ export default function AboutBrochureDownload() {
                   </div>
                   <button
                     type="submit"
-                    disabled={isSubmitting}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#41a0c8] hover:bg-[#1267a7] text-white text-sm font-bold rounded-xl shadow-md transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
                     <FiDownload className="w-4 h-4" />
-                    <span>{isSubmitting ? "Sending..." : "Download Brochure"}</span>
+                    <span>Request Brochure</span>
                   </button>
                 </div>
                 <p className="text-[11px] text-slate-400">
-                  Instant automated delivery. Zero spam. Safe & secure.
+                  Your email app will open with a prefilled brochure request to sales@auggit.com.
                 </p>
               </form>
             )}

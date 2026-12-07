@@ -11,6 +11,7 @@ import {
   FiShare2,
   FiUsers,
 } from "react-icons/fi";
+import { openSalesEmailDraft } from "~/utils/sales-email";
 
 const ourPartners = [
   { name: "Novaklick Global", tag: "Zoho", logo: "/partner/novaklick-logo.png", href: "https://novaklickglobal.com/" },
@@ -70,6 +71,13 @@ export default function PartnerWithUsPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    openSalesEmailDraft("Partner inquiry", {
+      "First name": form.firstName,
+      "Last name": form.lastName,
+      Email: form.email,
+      Phone: form.phone,
+      Company: form.company,
+    });
     setSubmitted(true);
   };
 
@@ -176,8 +184,8 @@ export default function PartnerWithUsPage() {
         {submitted ? (
           <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
             <FiCheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
-            <h3 className="text-xl font-bold text-emerald-900">Thank you for your interest!</h3>
-            <p className="text-xs text-emerald-700">Our team will review your details and get in touch soon.</p>
+            <h3 className="text-xl font-bold text-emerald-900">Partner Inquiry Email Draft Ready</h3>
+            <p className="text-xs text-emerald-700">Your email app should open with your inquiry addressed to sales@auggit.com. Send the draft to complete your request.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 p-8 rounded-3xl bg-white border border-slate-200 shadow-xl">

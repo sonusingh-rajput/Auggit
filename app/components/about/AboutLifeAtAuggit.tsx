@@ -72,7 +72,7 @@ export default function AboutLifeAtAuggit() {
   );
 
   return (
-    <section className="relative py-12 sm:py-16 bg-[#f8fafc] border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm overflow-hidden">
+    <section id="life-at-auggit" className="relative py-12 sm:py-16 bg-[#f8fafc] border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto space-y-10">
         
         {/* Header */}

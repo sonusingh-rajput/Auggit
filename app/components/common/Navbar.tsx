@@ -30,7 +30,7 @@ import { SiSap } from "react-icons/si";
 // Colorful brand modules for Automation Suite
 const automationModules = [
   {
-    href: "/product/automation-suite/edms-demo",
+    href: "https://auggit.vercel.app/book-poc",
     icon: FiCalendar,
     label: "EDMS - Request a Demo",
     color: "bg-sky-50 text-[#41a0c8] border-sky-200/70 group-hover/mod:bg-[#41a0c8] group-hover/mod:text-white",
@@ -253,7 +253,7 @@ export default function Navbar() {
                   <div className="space-y-2">
                     {/* eDMS */}
                     <Link
-                      to="/product/automation-suite/edms-demo"
+                      to="https://auggit.vercel.app/book-poc"
                       onClick={() => setActiveDropdown(null)}
                       className="p-3 rounded-2xl bg-slate-50/80 hover:bg-[#9eddf7]/20 border border-slate-200/80 hover:border-[#41a0c8] transition-all group flex items-start gap-3"
                     >
@@ -569,7 +569,7 @@ export default function Navbar() {
                     >
                       {/* eDMS */}
                       <Link
-                        to="/product/automation-suite/edms-demo"
+                        to="https://auggit.vercel.app/book-poc"
                         onClick={() => setMobileMenuOpen(false)}
                         className="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#41a0c8] flex items-center gap-3 transition-all"
                       >

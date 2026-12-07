@@ -111,7 +111,7 @@ export default function AboutAwardsEvents() {
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 py-12 shadow-sm sm:p-10 sm:py-16">
       <div className="mx-auto max-w-7xl space-y-14">
-        <header className="mx-auto max-w-3xl space-y-3 text-center">
+        <header id="awards-recognitions" className="mx-auto max-w-3xl space-y-3 text-center scroll-mt-24">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#e3e3e3] bg-[#f1f2f2] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#41a0c8]">
             <FaTrophy className="h-3.5 w-3.5 text-[#f7c037]" />
             <span>Honors & Industry Presence</span>
@@ -201,7 +201,7 @@ export default function AboutAwardsEvents() {
           </div>
         </section>
 
-        <section aria-labelledby="about-events-heading" className="space-y-6">
+        <section id="events-conferences" aria-labelledby="about-events-heading" className="space-y-6 scroll-mt-24">
           <header className="mx-auto max-w-3xl space-y-3 text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#e3e3e3] bg-[#f1f2f2] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#41a0c8]">
               <FiCalendar className="h-3.5 w-3.5 text-[#1267a7]" />
