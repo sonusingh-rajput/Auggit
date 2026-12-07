@@ -145,17 +145,17 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2 text-xs text-[#9eddf7]/70">
             <li>
-              <a href="/solutions" className="hover:text-white transition-colors flex items-center gap-1 group">
+              <a href="/solutions#industries" className="hover:text-white transition-colors flex items-center gap-1 group">
                 <span className="text-[#41a0c8]">›</span> Industries
               </a>
             </li>
             <li>
-              <a href="/partner-with-us" className="hover:text-white transition-colors flex items-center gap-1 group">
+              <a href="/partner-with-us#partner-form" className="hover:text-white transition-colors flex items-center gap-1 group">
                 <span className="text-[#41a0c8]">›</span> Partner With Us
               </a>
             </li>
             <li>
-              <a href="/about" className="hover:text-white transition-colors flex items-center gap-1 group">
+              <a href="/about#about-us" className="hover:text-white transition-colors flex items-center gap-1 group">
                 <span className="text-[#41a0c8]">›</span> About Us
               </a>
             </li>
@@ -185,7 +185,7 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="/contact" className="hover:text-white transition-colors flex items-center gap-1 group">
+              <a href="/contact#contact-us" className="hover:text-white transition-colors flex items-center gap-1 group">
                 <span className="text-[#41a0c8]">›</span> Contact Us
               </a>
             </li>

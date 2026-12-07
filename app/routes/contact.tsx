@@ -171,7 +171,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right Side: Message Form */}
-          <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+          <div id="contact-us" className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center scroll-mt-24">
             {!submitted ? (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                 
