@@ -15,6 +15,7 @@ import {
   FiPieChart,
 } from "react-icons/fi";
 import { SiSap } from "react-icons/si";
+import { openSalesEmailDraft } from "~/utils/sales-email";
 
 export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState<"integrations" | "consulting" | "migration">("integrations");
@@ -30,6 +31,14 @@ export default function ServicesPage() {
 
   const handleConsultationSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    openSalesEmailDraft("Consultation request", {
+      Name: formData.name,
+      Email: formData.email,
+      Phone: formData.phone,
+      Company: formData.company,
+      Topic: formData.topic,
+      Message: formData.message,
+    });
     setConsultationSubmitted(true);
   };
 
@@ -386,10 +395,10 @@ export default function ServicesPage() {
                       <FiCheckCircle className="w-8 h-8" />
                     </div>
                     <h4 className="text-xl font-bold text-emerald-900">
-                      Consultation Request Confirmed!
+                      Consultation Email Draft Ready
                     </h4>
                     <p className="text-xs text-emerald-700 max-w-md mx-auto">
-                      Thank you, <span className="font-bold">{formData.name}</span>. An SAP Enterprise Architect will reach out to you at <span className="font-bold">{formData.email}</span> within 2 business hours to schedule your consultation.
+                      Thank you, <span className="font-bold">{formData.name}</span>. Your email app should open with your request addressed to sales@auggit.com. Send the draft to complete your request.
                     </p>
                     <button
                       onClick={() => setConsultationSubmitted(false)}

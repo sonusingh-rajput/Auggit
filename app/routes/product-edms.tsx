@@ -805,7 +805,7 @@ export default function ProductEdms() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2 relative z-10">
             <a
-              href="/product/automation-suite/edms-demo"
+              href="https://auggit.vercel.app/book-poc"
               className="px-8 py-3.5 rounded-full bg-[#f7c037] hover:bg-[#e5b02a] text-[#062039] font-bold text-sm transition-all shadow-lg flex items-center gap-2 group cursor-pointer hover:scale-105"
             >
               <span>Request a Live Demo</span>

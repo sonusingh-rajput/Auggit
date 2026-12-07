@@ -135,11 +135,6 @@ export default function Footer() {
                 <span className="text-[#41a0c8]">›</span> Automatic Data Entry (ADE)
               </a>
             </li>
-            <li>
-              <a href="/product/automation-suite/edms-demo" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#f7c037]">›</span> Request a Demo
-              </a>
-            </li>
           </ul>
         </div>
 
@@ -155,13 +150,43 @@ export default function Footer() {
               </a>
             </li>
             <li>
+              <a href="/partner-with-us" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Partner With Us
+              </a>
+            </li>
+            <li>
               <a href="/about" className="hover:text-white transition-colors flex items-center gap-1 group">
                 <span className="text-[#41a0c8]">›</span> About Us
               </a>
             </li>
             <li>
-              <a href="/partner-with-us" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Partner With Us
+              <a href="/about#life-at-auggit" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Life at Auggit
+              </a>
+            </li>
+            <li>
+              <a href="/about#awards-recognitions" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Awards &amp; recognitions
+              </a>
+            </li>
+            <li>
+              <a href="/about#events-conferences" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Event &amp; Conferences
+              </a>
+            </li>
+            <li>
+              <a href="/about#careers" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Career
+              </a>
+            </li>
+            <li>
+              <a href="/about#executive-team" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Executive Team
+              </a>
+            </li>
+            <li>
+              <a href="/contact" className="hover:text-white transition-colors flex items-center gap-1 group">
+                <span className="text-[#41a0c8]">›</span> Contact Us
               </a>
             </li>
           </ul>
@@ -193,26 +218,21 @@ export default function Footer() {
                 <span className="text-[#41a0c8]">›</span> Research Articles
               </a>
             </li>
-            <li>
-              <a href="/sitemap" className="hover:text-white transition-colors flex items-center gap-1 group">
-                <span className="text-[#41a0c8]">›</span> Sitemap
-              </a>
-            </li>
           </ul>
 
           <div className="pt-2">
             <h5 className="text-[11px] font-bold uppercase tracking-wider text-white mb-2">Connect</h5>
             <div className="flex items-center gap-2 text-[#9eddf7]">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/auggit/home/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="LinkedIn">
                 <FaLinkedinIn className="w-3.5 h-3.5" />
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="YouTube">
+              <a href="https://www.youtube.com/@Auggit2017" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="YouTube">
                 <FaYoutube className="w-3.5 h-3.5" />
               </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="Facebook">
+              <a href="https://www.facebook.com/auggit/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="Facebook">
                 <FaFacebookF className="w-3.5 h-3.5" />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="Instagram">
+              <a href="https://www.instagram.com/auggit_/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-[#062039] border border-[#1267a7]/50 hover:bg-[#41a0c8] hover:text-white transition-all" aria-label="Instagram">
                 <FaInstagram className="w-3.5 h-3.5" />
               </a>
             </div>

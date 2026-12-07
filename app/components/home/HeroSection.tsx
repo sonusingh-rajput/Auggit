@@ -33,7 +33,7 @@ export default function HeroSection() {
         text: "Request Live Demo",
         href: "/book-poc",
       },
-      imageSrc: "/hero_image/Slaice_image.jpeg",
+      imageSrc: "/hero_image/Slaice_image.png",
       imageAlt: "Auggit SLaiCE - SAP Real-Time Performance & ROI Analytics",
     },
     {

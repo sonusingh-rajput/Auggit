@@ -64,7 +64,7 @@ export default function AboutLeadership() {
   };
 
   return (
-    <section className="relative py-12 sm:py-16 bg-white border border-[#e3e3e3] rounded-3xl shadow-sm overflow-hidden">
+    <section id="executive-team" className="relative py-12 sm:py-16 bg-white border border-[#e3e3e3] rounded-3xl shadow-sm overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* ========================================================================= */}

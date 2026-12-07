@@ -482,13 +482,13 @@ export default function ProductSlaice() {
       {/* ========== BENEFITS / WHY SLaiCE ========== */}
       <section className="py-20 sm:py-28 bg-[#f8fafc] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-center lg:text-left"
+              className="text-center lg:text-left lg:col-start-1 lg:row-start-1"
             >
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f1f2f2] border border-[#e3e3e3] text-[#41a0c8] text-xs font-bold uppercase tracking-wider shadow-2xs mb-4">
                 <FiTrendingUp className="w-3.5 h-3.5 text-[#f7c037]" />
@@ -504,12 +504,18 @@ export default function ProductSlaice() {
                 Where others copy everything, SLaiCE helps enterprises extract only
                 what is needed and achieve more.
               </p>
+            </motion.div>
 
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                {benefits.map((benefit, index) => (
-                  <BenefitCard key={index} benefit={benefit} index={index} />
-                ))}
-              </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left lg:col-start-1 lg:row-start-2"
+            >
+              {benefits.map((benefit, index) => (
+                <BenefitCard key={index} benefit={benefit} index={index} />
+              ))}
             </motion.div>
 
             <motion.div
@@ -517,7 +523,7 @@ export default function ProductSlaice() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="grid grid-cols-2 gap-5"
+              className="grid grid-cols-2 gap-5 lg:col-start-2 lg:row-start-2"
             >
               {[
                 { label: "Data Extraction", value: "Precision", icon: FiDatabase },

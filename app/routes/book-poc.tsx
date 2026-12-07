@@ -11,6 +11,7 @@ import {
   FiUsers,
 } from "react-icons/fi";
 import { SiSap } from "react-icons/si";
+import { openSalesEmailDraft } from "~/utils/sales-email";
 
 export default function BookPocPage() {
   const [formData, setFormData] = useState({
@@ -28,6 +29,16 @@ export default function BookPocPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    openSalesEmailDraft("Demo request", {
+      Name: formData.name,
+      Email: formData.email,
+      Phone: formData.phone,
+      Company: formData.company,
+      Product: formData.module,
+      ERP: formData.erp,
+      "Monthly document volume": formData.volume,
+      Remarks: formData.remarks,
+    });
     setSubmitted(true);
   };
 
@@ -134,9 +145,9 @@ export default function BookPocPage() {
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
                     <FiCheckCircle className="w-10 h-10" />
                   </div>
-                  <h3 className="text-2xl font-extrabold text-[#062039]">Demo Application Received!</h3>
+                  <h3 className="text-2xl font-extrabold text-[#062039]">Demo Request Email Draft Ready</h3>
                   <p className="text-slate-600 text-sm max-w-md mx-auto">
-                    Thank you, <span className="font-bold text-[#062039]">{formData.name}</span>. An Auggit Solutions Engineer has been assigned to your account and will initiate your sandbox setup within 4 business hours.
+                    Thank you, <span className="font-bold text-[#062039]">{formData.name}</span>. Your email app should open with the request addressed to sales@auggit.com. Send the draft to complete your request.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
